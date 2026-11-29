@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新聞・タウン誌一覧｜全国迷子情報リンク集</title>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--font:'M PLUS Rounded 1c',sans-serif;--radius:12px;--border:#dde;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font);background:#f5f7fa;color:#1f1f1f;min-height:100vh;}
+
+header{background:#ffcc00;color:#1f1f1f;padding:1.4rem 1rem 0;}
+.header-inner{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:1rem;padding-bottom:0.8rem;}
+.header-icon{width:62px;height:62px;border-radius:50%;background:white;padding:5px;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,0.3);}
+.header-icon img{width:100%;height:100%;object-fit:contain;border-radius:50%;}
+.header-text h1{font-size:clamp(1.1rem,3.2vw,1.6rem);letter-spacing:0.05em;margin-bottom:0.2rem;}
+.header-text p{font-size:0.8rem;opacity:1;line-height:1.6;}
+
+.tab-nav{max-width:940px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;padding:0.5rem 0.5rem 0;gap:0.35rem;}
+.tab-nav::-webkit-scrollbar{display:none;}
+.tab-btn{display:flex;align-items:center;gap:0.3rem;padding:0.45rem 0.85rem;font-family:var(--font);font-size:0.85rem;font-weight:700;text-decoration:none;border-radius:8px 8px 0 0;white-space:nowrap;transition:all 0.15s;flex-shrink:0;color:#1f1f1f;}
+.tab-btn.soon{opacity:0.55;cursor:default;}
+.tab-btn.t-shelter{background:#c1e0ff;color:#1f1f1f;}
+.tab-btn.t-shelter.active{background:#e8f4ff;color:#1f1f1f;box-shadow:0 -2px 6px rgba(0,0,0,0.15);}
+.tab-btn.t-x{background:#dcd5ff;color:#1f1f1f;}
+.tab-btn.t-x.active{background:#eeeeff;color:#1f1f1f;box-shadow:0 -2px 6px rgba(0,0,0,0.15);}
+.tab-btn.t-tips{background:#ffe0b2;color:#1f1f1f;}
+.tab-btn.t-tips.active{background:#fff3e0;color:#1f1f1f;box-shadow:0 -2px 6px rgba(0,0,0,0.15);}
+.tab-btn.t-found{background:#fff9c4;color:#1f1f1f;}
+.tab-btn.t-board{background:#ffe0b2;color:#1f1f1f;}
+
+main{max-width:900px;margin:0 auto;padding:1.5rem 1rem 4rem;}
+
+/* 緊急バナー */
+.emergency{background:#fff0f0;border:2.5px solid #e74c3c;border-radius:var(--radius);padding:1rem 1.2rem;margin-bottom:1.5rem;text-align:center;}
+.emergency p{font-size:0.88rem;color:#c0392b;line-height:1.8;font-weight:700;}
+
+/* ステップカード */
+.step-card{background:white;border-radius:var(--radius);box-shadow:0 4px 20px rgba(0,0,0,0.1);margin-bottom:1.5rem;overflow:hidden;}
+.step-head{display:flex;align-items:center;gap:1rem;padding:1rem 1.3rem;}
+.step-num{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:700;color:white;flex-shrink:0;}
+.s1 .step-num{background:#e74c3c;}
+.s2 .step-num{background:#e67e22;}
+.s3 .step-num{background:#2980b9;}
+.s4 .step-num{background:#27ae60;}
+.step-title{flex:1;}
+.step-title strong{display:block;font-size:1rem;margin-bottom:0.15rem;}
+.step-title span{font-size:0.78rem;color:#3d3d3d;}
+.step-urgent{background:#e74c3c;color:white;font-size:0.72rem;font-weight:700;padding:0.18rem 0.55rem;border-radius:50px;flex-shrink:0;}
+.step-urgent.orange{background:#e67e22;}
+.step-urgent.blue{background:#2980b9;}
+.step-urgent.green{background:#27ae60;}
+
+.step-body{padding:0 1.3rem 1.2rem;}
+.step-body hr{border:none;border-top:1px solid var(--border);margin:0.8rem 0;}
+
+/* 注意喚起 */
+.alert-box{background:#fff8e1;border-left:4px solid #f39c12;border-radius:0 8px 8px 0;padding:0.7rem 1rem;margin-bottom:0.9rem;font-size:0.82rem;color:#7a4a00;line-height:1.75;}
+.alert-box strong{color:#c0392b;}
+
+/* リンクボタン */
+.link-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0.6rem;margin-bottom:0.8rem;}
+.link-btn{display:flex;align-items:center;gap:0.6rem;padding:0.7rem 1rem;border-radius:10px;text-decoration:none;font-size:0.84rem;font-weight:700;font-family:var(--font);transition:filter 0.13s;}
+.link-btn:hover{filter:brightness(0.88);}
+.link-btn.red{background:#fde8e8;color:#c0392b;border:1.5px solid #f5a0a0;}
+.link-btn.orange{background:#fef3e2;color:#c0560a;border:1.5px solid #f5c87a;}
+.link-btn.blue{background:#ebf4ff;color:#1a4a8a;border:1.5px solid #90c2f5;}
+.link-btn.green{background:#f0fff4;color:#1a5a2a;border:1.5px solid #68d391;}
+.link-btn.dark{background:#333;color:white;border:1.5px solid #333;}
+.link-btn .li{font-size:1.2rem;flex-shrink:0;}
+.link-btn .lt{flex:1;}
+.link-btn .lt span{display:block;font-size:0.7rem;font-weight:400;opacity:1;margin-top:0.1rem;}
+
+/* 都道府県警察リスト */
+.pref-police{margin-top:0.5rem;}
+.pref-police summary{cursor:pointer;font-size:0.84rem;font-weight:700;color:#2980b9;padding:0.5rem 0;list-style:none;}
+.pref-police summary::before{content:"▶ ";}
+.pref-police[open] summary::before{content:"▼ ";}
+.police-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:0.4rem;margin-top:0.6rem;}
+.police-link{display:block;background:#f0f6ff;border:1px solid #bbd4f5;border-radius:8px;padding:0.4rem 0.65rem;font-size:0.78rem;color:#1a4a8a;text-decoration:none;font-family:var(--font);font-weight:700;}
+.police-link:hover{background:#dbeafe;}
+
+/* テンプレ */
+.template-box{background:#f8f8f8;border:1.5px solid #dde;border-radius:10px;padding:1rem 1.1rem;margin-bottom:0.8rem;font-size:0.83rem;line-height:2;position:relative;}
+.template-box pre{white-space:pre-wrap;font-family:var(--font);}
+.copy-btn{position:absolute;top:0.6rem;right:0.6rem;background:#333;color:white;border:none;border-radius:50px;padding:0.28rem 0.75rem;font-size:0.73rem;font-weight:700;cursor:pointer;font-family:var(--font);}
+.copy-btn:hover{background:#111;}
+.copy-btn.copied{background:#27ae60;}
+
+/* ハッシュタグ */
+.tag-list{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.8rem;}
+.tag{background:#e8f4ff;border:1.5px solid #90c2f5;border-radius:50px;padding:0.3rem 0.75rem;font-size:0.8rem;color:#1a4a8a;font-weight:700;cursor:pointer;transition:background 0.13s;}
+.tag:hover{background:#dbeafe;}
+.tag.copied{background:#dcfce7;border-color:#68d391;color:#166534;}
+
+/* 捜索tips */
+.tips-list{list-style:none;padding:0;}
+.tips-list li{display:flex;gap:0.7rem;padding:0.65rem 0;border-bottom:1px solid var(--border);font-size:0.84rem;line-height:1.7;}
+.tips-list li:last-child{border-bottom:none;}
+.tips-list li .ti{font-size:1.3rem;flex-shrink:0;padding-top:0.05rem;}
+.tips-list li strong{display:block;font-weight:700;margin-bottom:0.15rem;}
+
+.coming-soon-btn{display:flex;align-items:center;justify-content:center;gap:0.6rem;background:#f0f0f0;border:2px dashed #bbb;border-radius:var(--radius);padding:0.9rem 1.2rem;text-decoration:none;color:#555;font-size:0.84rem;font-weight:700;margin-top:0.8rem;font-family:var(--font);}
+
+
+/* デカニャン案内カード */
+.tips-hero{background:#1a1a2e;color:#fff;border-radius:var(--radius);padding:1.1rem 1.1rem 1rem;margin-bottom:1.4rem;box-shadow:0 4px 14px rgba(0,0,0,0.28);}
+.th-top{display:flex;align-items:center;gap:1rem;}
+.th-top img{width:76px;height:76px;border-radius:50%;background:#fff;object-fit:cover;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,0.35);}
+.th-top strong{display:block;font-size:1.15rem;line-height:1.5;margin-bottom:0.4rem;}
+.th-top span{display:block;font-size:0.92rem;line-height:1.75;opacity:0.95;}
+.th-steps{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.9rem;}
+.th-steps a{background:#fff;color:#111;text-decoration:none;font-weight:700;font-size:0.92rem;padding:0.45rem 0.9rem;border-radius:999px;}
+.th-steps a b{display:inline-block;background:#e74c3c;color:#fff;border-radius:50%;width:1.4em;height:1.4em;line-height:1.4em;text-align:center;margin-right:0.25rem;font-size:0.85em;}
+.step-card{scroll-margin-top:0.8rem;}
+
+/* 読みやすさ調整 */
+body{line-height:1.8;}
+.header-text p{font-size:0.92rem;}
+.alert-box{font-size:0.96rem;line-height:1.95;}
+.step-title strong{font-size:1.12rem;line-height:1.5;}
+.step-title span{font-size:0.9rem;color:#333;line-height:1.6;}
+.step-urgent{font-size:0.8rem;}
+.step-body{font-size:0.96rem;line-height:1.9;}
+.link-btn{font-size:0.96rem;padding:0.85rem 1rem;}
+.link-btn .lt span{font-size:0.82rem;opacity:1;}
+.template-box{font-size:0.96rem;line-height:2.1;}
+.copy-btn{font-size:0.82rem;padding:0.35rem 0.9rem;}
+.tag{font-size:0.9rem;}
+.tips-list li{font-size:0.96rem;line-height:1.9;}
+.pref-police summary{font-size:0.96rem;}
+.police-link{font-size:0.86rem;}
+.coming-soon-btn{font-size:0.92rem;}
+@media(max-width:640px){.step-head{display:grid;grid-template-columns:48px 1fr;column-gap:1rem;row-gap:0.4rem;align-items:center;}.step-num{grid-row:1/3;align-self:start;}.step-title{grid-column:2;min-width:0;}.step-urgent{grid-column:2;justify-self:start;}.th-top img{width:64px;height:64px;}.th-top strong{font-size:1.05rem;}}
+
+/* 追加カード */
+.cat-head{display:flex;align-items:center;gap:0.8rem;padding:1rem 1.3rem 0.4rem;}
+.cat-head img{width:52px;height:52px;border-radius:50%;background:#fff;object-fit:cover;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,0.3);border:2px solid #eee;}
+.cat-head strong{display:block;font-size:1.12rem;line-height:1.5;}
+.cat-head span{display:block;font-size:0.88rem;color:#3d3d3d;line-height:1.6;}
+.plain-list{list-style:none;padding:0;margin:0.2rem 0 0.4rem;}
+.plain-list li{padding:0.6rem 0;border-bottom:1px solid var(--border);font-size:0.96rem;line-height:1.85;}
+.plain-list li:last-child{border-bottom:none;}
+.check-list{list-style:none;padding:0;margin:0.3rem 0 0.6rem;}
+.check-list li{border-bottom:1px solid var(--border);}
+.check-list li:last-child{border-bottom:none;}
+.check-list label{display:flex;gap:0.8rem;align-items:flex-start;padding:0.8rem 0.2rem;font-size:0.98rem;line-height:1.75;cursor:pointer;}
+.check-list input{width:1.45rem;height:1.45rem;margin-top:0.2rem;flex-shrink:0;accent-color:#e74c3c;}
+.check-list input:checked + span{text-decoration:line-through;color:#666;}
+.ck-note{font-size:0.8rem;color:#4a4a4a;line-height:1.7;}
+.ck-reset{background:#eee;border:none;border-radius:999px;padding:0.4rem 1rem;font-size:0.82rem;font-weight:700;cursor:pointer;font-family:var(--font);}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;margin-bottom:0.9rem;}
+.two-col>div{border-radius:10px;padding:0.8rem 0.9rem;font-size:0.94rem;line-height:1.8;}
+.two-col .dog{background:#fff4e5;border:1.5px solid #f5c87a;}
+.two-col .cat{background:#eef3ff;border:1.5px solid #a8bfe8;}
+.two-col strong{display:block;margin-bottom:0.3rem;font-size:1rem;}
+.two-col ul{padding-left:1.1rem;}
+@media(max-width:640px){.two-col{grid-template-columns:1fr;}}
+
+footer{text-align:center;padding:1.5rem;font-size:0.72rem;color:#555;border-top:1px solid var(--border);}
+/* 新タブ(5つ・全部見える・ページごとの色) */
+.tab-nav{max-width:940px;margin:0 auto;display:flex;gap:4px;overflow:visible;padding:0.5rem 0.4rem 0;}
+.tab-nav .tab-btn{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.1rem;padding:0.5rem 0.1rem 0.5rem;font-size:clamp(0.6rem,2.8vw,0.72rem);line-height:1.25;text-align:center;font-weight:700;text-decoration:none;border-radius:14px 14px 0 0;opacity:1;box-shadow:none;transition:filter 0.15s;}
+.tab-nav .tab-btn .ti{font-size:1.25rem;line-height:1.1;}
+.tab-nav .tab-btn .tl{white-space:nowrap;line-height:1.25;}
+@media(max-width:640px){header .tab-nav,div>.tab-nav{max-width:none;margin:0;padding:0.5rem 0.25rem 0;gap:3px;}.tab-nav .tab-btn{font-size:0.7rem;padding:0.5rem 0 0.45rem;border-radius:12px 12px 0 0;}.tab-nav .tab-btn .ti{font-size:1.3rem;}}
+.tab-nav .tab-btn:hover{filter:brightness(0.96);}
+.tab-nav .tab-btn.t-shelter{background:#cfe9f5;color:#0b5d78;}
+.tab-nav .tab-btn.t-x{background:#dcdcf0;color:#2a2a46;}
+.tab-nav .tab-btn.t-tips{background:#ffdf80;color:#6b4a00;}
+.tab-nav .tab-btn.t-found{background:#ffd3b0;color:#8a3d0a;}
+.tab-nav .tab-btn.t-poster{background:#ffd3e4;color:#8a1f4f;}
+.tab-nav .tab-btn.t-shelter.active{background:#0b7a9b;color:#fff;box-shadow:0 -2px 6px rgba(0,0,0,0.18);}
+.tab-nav .tab-btn.t-x.active{background:#2a2a46;color:#fff;box-shadow:0 -2px 6px rgba(0,0,0,0.18);}
+.tab-nav .tab-btn.t-tips.active{background:#f0a800;color:#3a2600;box-shadow:0 -2px 6px rgba(0,0,0,0.18);}
+.tab-nav .tab-btn.t-found.active{background:#ee7a2e;color:#fff;box-shadow:0 -2px 6px rgba(0,0,0,0.18);}
+.tab-nav .tab-btn.t-poster.active{background:#e0568c;color:#fff;box-shadow:0 -2px 6px rgba(0,0,0,0.18);}
+@media(min-width:641px){.tab-nav .tab-btn .tl br{display:none;}.tab-nav .tab-btn{flex-direction:row;gap:0.4rem;font-size:0.92rem;padding:0.6rem 0.8rem;}.tab-nav .tab-btn .ti{font-size:1.1rem;}}
+/* 色の統一：デカニャンのボードに合わせて、はっきりした色に */
+.alert-box{background:#1a1a2e!important;color:#fff!important;border:none!important;border-radius:var(--radius)!important;padding:0.9rem 1.1rem!important;}
+.alert-box strong,.alert-box b{color:#ffd54f!important;}
+.alert-box a{color:#ffd54f!important;}
+.emergency{background:#c0392b!important;border:none!important;border-radius:var(--radius)!important;}
+.emergency p{color:#fff!important;}
+.emergency b,.emergency strong{color:#ffe27a!important;}
+.link-btn,.link-btn.red,.link-btn.orange,.link-btn.blue,.link-btn.green,.link-btn.dark{border:none!important;color:#fff!important;}
+.link-btn.red{background:#d6453a!important;}
+.link-btn.orange{background:#e8821e!important;}
+.link-btn.blue{background:#2f6fb5!important;}
+.link-btn.green{background:#2e9e6b!important;}
+.link-btn.dark{background:#1a1a2e!important;}
+.link-btn[style*="ffe3ee"]{background:#e0568c!important;}
+.link-btn[style*="background:white"]{background:#2f6fb5!important;}
+.link-btn .lt span{opacity:1!important;}
+.tag{background:#2f6fb5!important;border-color:#2f6fb5!important;color:#fff!important;}
+.police-link{background:#fff!important;border:2px solid #1a1a2e!important;color:#1a1a2e!important;font-weight:700;}
+.police-link:hover{background:#eef0ff!important;}
+.th-police{background:#1a1a2e;color:#fff;border-radius:var(--radius);padding:0.9rem 1.1rem;margin-top:1rem;font-size:0.96rem;line-height:1.9;}
+.th-police strong{display:block;color:#ffd54f;font-size:1.02rem;margin-bottom:0.2rem;}
+.th-police b{color:#ffd54f;}
+/* やさしい黄色ボード（読みやすく） */
+.alert-box{background:#fff6c9!important;color:#4a3b00!important;border:none!important;border-left:5px solid #f5b800!important;border-radius:0 12px 12px 0!important;font-weight:400!important;}
+.alert-box strong,.alert-box b{color:#a14a00!important;font-weight:700!important;}
+.alert-box a{color:#1a4a8a!important;}
+.emergency{background:#fff3f0!important;border:2px solid #e0685c!important;}
+.emergency p{color:#8a2a20!important;font-weight:500!important;}
+.emergency b,.emergency strong{color:#c0392b!important;font-weight:700!important;}
+.th-police{background:#fff6c9;color:#4a3b00;border:2px solid #f5b800;font-weight:400;}
+.th-police strong{color:#a14a00;}
+.th-police b{color:#a14a00;}
+.tips-hero{background:#ffd84a!important;color:#3a2c00!important;box-shadow:0 4px 14px rgba(180,130,0,0.3)!important;}
+.tips-hero .th-top span,.tips-hero .th-top strong{color:#3a2c00!important;}
+.tips-hero .th-choose a,.tips-hero .th-steps a{background:#fff!important;color:#3a2c00!important;}
+/* 迷子にしたら：黄色で統一 */
+.step-card{border-top-color:#f5b800!important;}
+.step-num,.s1 .step-num,.s2 .step-num,.s3 .step-num,.s4 .step-num{background:#f5b800!important;color:#3a2c00!important;}
+.step-urgent,.step-urgent.orange,.step-urgent.blue,.step-urgent.green{background:#f5b800!important;color:#3a2c00!important;}
+.link-btn,.link-btn.red,.link-btn.orange,.link-btn.blue,.link-btn.green,.link-btn.dark{background:#ffd84a!important;color:#3a2c00!important;}
+.link-btn[style*="ffe3ee"]{background:#e0568c!important;color:#fff!important;}
+.tag{background:#f5b800!important;border-color:#f5b800!important;color:#3a2c00!important;}
+.police-link{border-color:#f5b800!important;color:#5a4300!important;}
+.emergency{background:#fff6c9!important;border:2px solid #f5b800!important;}
+.emergency p{color:#5a4300!important;}
+.emergency b,.emergency strong{color:#a14a00!important;}
+.th-steps a b{background:#f5b800!important;color:#3a2c00!important;}
+.tips-list li .ti,.plain-list li::marker{color:#c78a00;}
+
+/* ひらく・とじる */
+details.fold>summary{list-style:none;cursor:pointer;position:relative;padding-right:3.4rem!important}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary .fold-ic{position:absolute;right:1rem;top:1.1rem;width:2rem;height:2rem;border-radius:50%;background:var(--fold,#e74c3c);color:#fff;display:grid;place-items:center;font-size:1.1rem;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+details.fold>summary .fold-ic::before{content:"＋"}
+details.fold[open]>summary .fold-ic::before{content:"－"}
+.fold-hint{font-size:.88rem;color:#3d3d3d;margin:.2rem .3rem .7rem}
+/* ニャンの案内ボード */
+.go-board{background:#1a1a2e;color:#fff;border-radius:var(--radius);padding:1.1rem;margin:1.4rem 0;box-shadow:0 4px 14px rgba(0,0,0,.28)}
+.go-board .gb-top{display:flex;gap:1rem;align-items:center}
+.go-board .gb-top img{width:56px;height:56px;border-radius:50%;background:#fff;object-fit:cover;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.go-board .gb-top strong{display:block;font-size:1.05rem;line-height:1.5;color:#ffd54f;margin-bottom:.2rem}
+.go-board .gb-top span{display:block;font-size:.9rem;line-height:1.7}
+.go-list{display:grid;gap:.55rem;margin-top:.9rem}
+.go-list a,.go-list div{display:flex;align-items:center;gap:.8rem;text-decoration:none;color:#fff;border-radius:12px;padding:.65rem .85rem;font-weight:700;line-height:1.45;font-size:1rem}
+.go-list .ic{font-size:1.45rem;flex-shrink:0}
+.go-list small{display:block;font-weight:400;font-size:.8rem;opacity:.95;margin-top:2px}
+.go-list .ar{margin-left:auto;font-size:1.15rem}
+.go-list .g-search{background:#1f9a63}.go-list .g-guard{background:#6c45c9}.go-list .g-spread{background:#3a3a55;color:#cfcfe0}
+.go-list .soon{display:inline-block;font-size:.72rem;background:#fff;color:#3a3a55;border-radius:999px;padding:0 .5rem;margin-left:.3rem;vertical-align:middle}
+:root{--fold:#e74c3c}
+
+.np-lead{font-size:1rem;line-height:1.85;margin:.2rem .2rem 1rem}
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1.3rem}
+.toc a{text-decoration:none;color:#222;background:#fff;border-radius:12px;padding:.7rem .7rem;font-weight:700;font-size:.92rem;line-height:1.4;display:flex;gap:.5rem;align-items:center;box-shadow:0 1px 6px rgba(0,0,0,.08);border-left:6px solid var(--np)}
+.toc a .ic{font-size:1.35rem;flex-shrink:0}
+.toc a:last-child:nth-child(odd){grid-column:1/-1}
+.sec{background:#fff;border-radius:var(--radius);box-shadow:0 2px 10px rgba(0,0,0,.07);margin-bottom:1rem;overflow:hidden;scroll-margin-top:.8rem}
+.sec h2{margin:0;font-size:1.1rem;padding:.75rem 1rem;line-height:1.45;color:#fff;background:var(--np)}
+.sec .sb{padding:.6rem 1rem 1rem;font-size:.98rem;line-height:1.85}
+.sec ul.dot{margin:.3rem 0;padding-left:1.2rem}.sec ul.dot li{margin:.3rem 0}
+.voice{display:flex;gap:.7rem;align-items:flex-start;margin:.8rem 0}
+.voice img{width:54px;height:54px;border-radius:50%;background:#fff;flex-shrink:0;box-shadow:0 2px 6px rgba(0,0,0,.2);object-fit:cover}
+.voice p{position:relative;margin:0;background:#fff8e1;border:2px solid #ffd54f;border-radius:14px;padding:.6rem .8rem;font-size:.97rem;line-height:1.75}
+.voice p::before{content:"";position:absolute;left:-10px;top:16px;border:8px solid transparent;border-right-color:#ffd54f;border-left:0}
+.big{background:#c0392b;color:#fff;border-radius:12px;padding:.8rem 1rem;margin:.4rem 0 .6rem;font-weight:700;line-height:1.7}
+.big small{display:block;font-weight:400;opacity:.95}
+.lk{display:inline-block;margin:.35rem .4rem 0 0;text-decoration:none;color:#fff!important;background:var(--np);border-radius:999px;padding:.35rem .9rem;font-size:.9rem;font-weight:700}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin:.4rem 0 .6rem}
+.days div{background:var(--np-l);color:var(--np-d);border-radius:10px;text-align:center;padding:.5rem .1rem;font-weight:700;font-size:.86rem;line-height:1.3}
+.days div i{display:block;font-style:normal;font-size:1.5rem}
+.np-note{font-size:.84rem;color:#4a4a4a}
+.back-board{background:#1a1a2e;color:#fff;border-radius:var(--radius);padding:1rem;margin:1.4rem 0;display:flex;gap:.9rem;align-items:center}
+.back-board img{width:60px;height:60px;border-radius:50%;background:#fff;flex-shrink:0;object-fit:cover}
+.back-board a{color:#ffd54f;font-weight:700}
+:root{--np:#0b7a9b;--np-l:#cfe9f5;--np-d:#0b4d63}
+header{background:#0b7a9b!important;color:#fff!important}
+.header-text p{color:#fff}
+.sub-nav{max-width:940px;margin:0 auto;display:flex;gap:4px;padding:0 .25rem .35rem}
+.sub-btn{flex:1 1 0;min-width:0;text-align:center;text-decoration:none;font-weight:700;font-size:clamp(.68rem,3vw,.8rem);line-height:1.3;padding:.45rem .1rem;border-radius:0 0 12px 12px;color:#fff!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-search{background:#1f9a63}.s-spread{background:#0b7a9b}.s-guard{background:#6c45c9}
+.sub-btn.active{box-shadow:inset 0 -4px 0 #ffd54f}
+body{-webkit-text-stroke:.25px currentColor}/*title-nostroke*/.alert-box b,.alert-box strong,.back-board a,.big,.ck-reset,.coming-soon-btn,.copy-btn,.days div,.emergency b,.emergency p,.emergency strong,.go-list a,.go-list div,.link-btn,.lk,.police-link,.pref-police summary,.step-num,.step-urgent,.sub-btn,.tab-btn,.tab-nav .tab-btn,.tag,.th-steps a,.tips-list li strong,.toc a,[style*="font-weight:700"],[style*="font-weight:800"],[style*="font-weight:bold"],b,details.fold>summary .fold-ic,h1,h2,h3,h4,strong,th{-webkit-text-stroke:0}.alert-box,.big small,.go-list small,.link-btn .lt span,.th-police{-webkit-text-stroke:.25px currentColor}.pref{background:#fff;border-radius:12px;margin:.55rem 0;box-shadow:0 1px 6px rgba(0,0,0,.07);overflow:hidden}.pref>summary{list-style:none;cursor:pointer;padding:.75rem 3rem .75rem 1rem;font-weight:700;position:relative;line-height:1.45}.pref>summary::-webkit-details-marker{display:none}.pref>summary .cnt{display:inline-block;margin-left:.4rem;font-size:.78rem;background:var(--np-l);color:var(--np-d);border-radius:999px;padding:0 .55rem}.pref>summary::after{content:"＋";position:absolute;right:.9rem;top:50%;transform:translateY(-50%);width:1.7rem;height:1.7rem;border-radius:50%;background:var(--np);color:#fff;display:grid;place-items:center;font-size:1rem}.pref[open]>summary::after{content:"－"}.pref>summary{-webkit-text-stroke:0}/*tabcolors*/.tab-nav .tab-btn.t-shelter{background:#0b7a9b!important;color:#fff!important}.tab-nav .tab-btn.t-x{background:#222!important;color:#fff!important}.tab-nav .tab-btn.t-tips{background:#ffcc00!important;color:#4a3500!important}.tab-nav .tab-btn.t-found{background:#ff6600!important;color:#fff!important}.tab-nav .tab-btn.t-poster{background:#ffb3cf!important;color:#7a1640!important}.tab-nav .tab-btn.active{box-shadow:inset 0 0 0 3px #fff!important}.s-spread{background:#1c7ed6!important}.sub-btn{white-space:normal!important}.sub-btn.active{box-shadow:inset 0 0 0 3px #fff!important}/*tabactive*/.tab-nav .tab-btn.active,.sub-btn.active{box-shadow:none!important;background:#fff!important}.tab-nav .tab-btn.t-shelter.active{color:#0b7a9b!important}.tab-nav .tab-btn.t-x.active{color:#222!important}.tab-nav .tab-btn.t-tips.active{color:#9a6f00!important}.tab-nav .tab-btn.t-found.active{color:#e65c00!important}.tab-nav .tab-btn.t-poster.active{color:#c2185b!important}.sub-btn.s-search.active{color:#1f9a63!important}.sub-btn.s-spread.active{color:#1c7ed6!important}.sub-btn.s-guard.active{color:#6c45c9!important}/*subfit*/.sub-btn{white-space:nowrap!important;text-overflow:clip!important;font-size:clamp(.6rem,3.3vw,.8rem)!important;letter-spacing:-.02em;padding-left:2px!important;padding-right:2px!important}/*topnav2*/.top-btn.t-news{background:#4dd0e1!important;color:#063b44!important}.top-btn.t-news.active{background:#fff!important;color:#0b8a9b!important}header .tab-nav{padding-top:0!important}.top-nav{padding-bottom:0!important}/*topnav*/.top-nav{max-width:940px;margin:0 auto;display:flex;gap:4px;padding:.35rem .4rem 0}.top-btn{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:.3rem;font-size:.78rem;font-weight:700;text-decoration:none;color:#fff!important;background:#e8384f;border-radius:12px 12px 0 0;padding:.32rem .5rem;line-height:1.3;-webkit-text-stroke:0}.top-btn.active{background:#fff!important;color:#e8384f!important}@media(max-width:640px){header .top-nav{margin:0 -1rem;padding:.35rem .25rem 0}}.pref{background:#fff;border-radius:12px;margin:.55rem 0;box-shadow:0 1px 6px rgba(0,0,0,.07);overflow:hidden}
+.pref>summary{list-style:none;cursor:pointer;padding:.75rem 3rem .75rem 1rem;font-weight:700;position:relative;line-height:1.45}
+.pref>summary::-webkit-details-marker{display:none}
+.pref>summary .cnt{display:inline-block;margin-left:.4rem;font-size:.78rem;background:var(--np-l);color:var(--np-d);border-radius:999px;padding:0 .55rem}
+.pref>summary::after{content:"＋";position:absolute;right:.9rem;top:50%;transform:translateY(-50%);width:1.7rem;height:1.7rem;border-radius:50%;background:var(--np);color:#fff;display:grid;place-items:center;font-size:1rem}
+.pref[open]>summary::after{content:"－"}
+.bd-item{border-top:1px solid #ececf3;padding:.75rem 1rem}
+.bd-item b{display:block;line-height:1.5}
+.bd-item p{margin:.25rem 0;font-size:.93rem;line-height:1.75}
+.mk{display:inline-block;font-size:.74rem;font-weight:700;border-radius:999px;padding:.05rem .55rem;margin:.2rem .3rem .1rem 0}
+.mk.ok{background:#1f9a63;color:#fff}.mk.app{background:#f0a800;color:#3a2600}.mk.ask{background:#6c45c9;color:#fff}.mk.old{background:#c0392b;color:#fff}.mk.off{background:#1c7ed6;color:#fff}.allbox>summary{background:var(--np-l);color:var(--np-d)}.allin{padding:.2rem .7rem .8rem}.np-ex{background:#eef5fd;border-left:4px solid #1c7ed6;border-radius:10px;padding:.7rem .85rem;margin:.7rem 0;font-size:.92rem;line-height:1.8}
+.chk{font-size:.8rem;color:#777}
+.soon-line{font-size:.88rem;color:#777;margin:.6rem .2rem}
+.st{border-top:1px solid #ececf3;padding:.55rem 1rem;display:flex;gap:.6rem;align-items:center;justify-content:space-between}
+.st .nm{font-weight:700;line-height:1.45;min-width:0}
+.st .sr{flex:none;font-size:.78rem;text-decoration:none;background:var(--np-l);color:var(--np-d);border-radius:999px;padding:.2rem .6rem;white-space:nowrap}
+.sub{margin:0;padding:.5rem 1rem .3rem;font-size:.85rem;font-weight:700;color:var(--np-d);background:#f6f8fb;border-top:1px solid #ececf3}
+.rg{margin:1.4rem .2rem .3rem;font-size:1rem;color:var(--np-d)}
+.none{padding:.55rem 1rem;font-size:.85rem;color:#666;border-top:1px solid #ececf3}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="header-icon"><img src="cat_icon.jpg" alt="猫アイコン"></div>
+    <div class="header-text">
+      <h1>📰 新聞・タウン誌一覧</h1>
+      <p>地元の新聞やタウン誌に、迷子の情報を載せてもらえるか探してみましょう</p>
+    </div>
+  </div>
+</header>
+<div style="background:#0b7a9b;padding:0;">
+  <nav class="top-nav"><a class="top-btn" href="stations.html">📻 全国のラジオ局・ケーブルテレビ</a><a class="top-btn t-news active" href="news.html">📰 新聞・タウン誌</a></nav>
+<nav class="tab-nav">
+    <a class="tab-btn t-shelter" href="index.html"><span class="ti">🐾</span><span class="tl">保健所<br>&nbsp;</span></a>
+    <a class="tab-btn t-x" href="index_x.html"><span class="ti">𝕏</span><span class="tl">X迷子<br>情報</span></a>
+    <a class="tab-btn t-tips" href="tips.html"><span class="ti">🚨</span><span class="tl">迷子に<br>したら</span></a>
+    <a class="tab-btn t-found" href="found.html"><span class="ti">👀</span><span class="tl">目撃・<br>保護</span></a>
+    <a class="tab-btn t-poster" href="poster.html"><span class="ti">🖼️</span><span class="tl">ポスター<br>&nbsp;</span></a>
+  </nav>
+  <nav class="sub-nav"><a class="sub-btn s-search" href="search.html">🔎 詳しい探し方</a><a class="sub-btn s-spread" href="spread.html">📣 地域に広める</a><a class="sub-btn s-guard" href="guard.html">🛡️ 迷子対策</a></nav>
+</div>
+
+<main>
+<div class="voice"><img src="cat_icon.jpg" alt="ねねここ"><p>地元の新聞やタウン誌には、読者の「伝言板」や「お知らせ欄」があって、迷子のペットを載せてもらえることがあります。✅の欄は、迷子を載せられることを確認できたものです。ほかの新聞は「🔎 検索」で、伝言板があるか調べてみてください。</p></div><p class="np-lead">迷子の欄を確認できた新聞・タウン誌 17件</p><h3 class="rg">北海道・東北</h3><details class="pref"><summary>北海道<span class="cnt">地元紙 5</span></summary><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">北海道新聞</div><a class="sr" href="https://www.google.com/search?q=%E5%8C%97%E6%B5%B7%E9%81%93%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div><div class="st"><div class="nm">十勝毎日新聞</div><a class="sr" href="https://www.google.com/search?q=%E5%8D%81%E5%8B%9D%E6%AF%8E%E6%97%A5%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div><div class="st"><div class="nm">釧路新聞</div><a class="sr" href="https://www.google.com/search?q=%E9%87%A7%E8%B7%AF%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div><div class="st"><div class="nm">苫小牧民報</div><a class="sr" href="https://www.google.com/search?q=%E8%8B%AB%E5%B0%8F%E7%89%A7%E6%B0%91%E5%A0%B1%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div><div class="st"><div class="nm">室蘭民報</div><a class="sr" href="https://www.google.com/search?q=%E5%AE%A4%E8%98%AD%E6%B0%91%E5%A0%B1%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>青森県<span class="cnt">地元紙 3</span></summary><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">東奥日報</div><a class="sr" href="https://www.google.com/search?q=%E6%9D%B1%E5%A5%A5%E6%97%A5%E5%A0%B1%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div><div class="st"><div class="nm">デーリー東北</div><a class="sr" href="https://www.google.com/search?q=%E3%83%87%E3%83%BC%E3%83%AA%E3%83%BC%E6%9D%B1%E5%8C%97%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div><div class="st"><div class="nm">陸奥新報</div><a class="sr" href="https://www.google.com/search?q=%E9%99%B8%E5%A5%A5%E6%96%B0%E5%A0%B1%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>岩手県<span class="cnt">地元紙 2</span></summary><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">岩手日報</div><a class="sr" href="https://www.google.com/search?q=%E5%B2%A9%E6%89%8B%E6%97%A5%E5%A0%B1%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div><div class="st"><div class="nm">岩手日日新聞</div><a class="sr" href="https://www.google.com/search?q=%E5%B2%A9%E6%89%8B%E6%97%A5%E6%97%A5%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>宮城県<span class="cnt">地元紙 1</span></summary><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">河北新報</div><a class="sr" href="https://www.google.com/search?q=%E6%B2%B3%E5%8C%97%E6%96%B0%E5%A0%B1%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>秋田県<span class="cnt">迷子の欄 1件</span></summary><p class="sub">✅ 迷子を載せられる欄を確認できたもの</p><div class="bd-item"><b>秋田魁新報「情報プラザ シップ」</b><span class="mk old">有料</span><p>秋田魁新報に毎週日・水・金曜日に載り、シップのホームページにも同時に載るお知らせ欄です。迷子のペットは個人広告の「捜しています(犬・猫など)」で、見出し220円+本文1行(15文字)550円、見出しのほかに2行からなので1,320円から載せられます。写真は1点2,200円です(どれも税込み)。締め切りは、日曜掲載が金曜日の正午、水曜掲載が火曜日の正午、金曜掲載が木曜日の正午です(ネットで申し込む場合はその前の日)。FAX・郵送・ホームページから申し込めます。</p><div class="chk">2026/11確認</div> <a class="lk" href="https://ship.sakigake.jp/" target="_blank" rel="noopener">公式ページ</a></div><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">秋田魁新報</div><a class="sr" href="https://www.google.com/search?q=%E7%A7%8B%E7%94%B0%E9%AD%81%E6%96%B0%E5%A0%B1%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div><div class="st"><div class="nm">北羽新報</div><a class="sr" href="https://www.google.com/search?q=%E5%8C%97%E7%BE%BD%E6%96%B0%E5%A0%B1%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>山形県<span class="cnt">地元紙 2</span></summary><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">山形新聞</div><a class="sr" href="https://www.google.com/search?q=%E5%B1%B1%E5%BD%A2%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div><div class="st"><div class="nm">荘内日報</div><a class="sr" href="https://www.google.com/search?q=%E8%8D%98%E5%86%85%E6%97%A5%E5%A0%B1%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>福島県<span class="cnt">地元紙 2</span></summary><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">福島民報</div><a class="sr" href="https://www.google.com/search?q=%E7%A6%8F%E5%B3%B6%E6%B0%91%E5%A0%B1%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div><div class="st"><div class="nm">福島民友</div><a class="sr" href="https://www.google.com/search?q=%E7%A6%8F%E5%B3%B6%E6%B0%91%E5%8F%8B%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><h3 class="rg">関東</h3><details class="pref"><summary>茨城県<span class="cnt">地元紙 1</span></summary><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">茨城新聞</div><a class="sr" href="https://www.google.com/search?q=%E8%8C%A8%E5%9F%8E%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>栃木県<span class="cnt">迷子の欄 1件</span></summary><p class="sub">✅ 迷子を載せられる欄を確認できたもの</p><div class="bd-item"><b>下野新聞「くらしファイト」</b><span class="mk old">有料</span><p>下野新聞の木曜日と日曜日に載る、読者が参加できるお知らせ欄(とちぎ県民の伝言板)です。迷子のペットは「メッセージ」の「ペット」で載せられます。3行1,320円からで、住所・電話番号・名前は無料です。写真は2,200円増しです。申し込みは電話(平日10時〜17時)、FAX・メール(24時間)で受け付けています。締め切りは、木曜日に載せるなら火曜日の午後5時、日曜日に載せるなら木曜日の午後5時です。</p><div class="chk">2026/11確認</div> <a class="lk" href="https://www.shimotsuke.co.jp/list/ad/kurashifight" target="_blank" rel="noopener">公式ページ</a></div><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">下野新聞</div><a class="sr" href="https://www.google.com/search?q=%E4%B8%8B%E9%87%8E%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>群馬県<span class="cnt">迷子の欄 1件</span></summary><p class="sub">✅ 迷子を載せられる欄を確認できたもの</p><div class="bd-item"><b>上毛新聞「テレナイン」</b><span class="mk old">有料</span><p>上毛新聞の「暮らしの伝言板」で、電話で申し込めます。迷子のペットは「さがしています」で、1行660円・3行から、写真・地図は2,200円です。保護している方は「預かっています」で、1行220円・5行から、写真は550円です。</p><div class="chk">2026/11確認</div> <a class="lk" href="https://www2.jomo-news.co.jp/tele9/price/index.html" target="_blank" rel="noopener">公式ページ</a></div><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">上毛新聞</div><a class="sr" href="https://www.google.com/search?q=%E4%B8%8A%E6%AF%9B%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>埼玉県<span class="cnt">地元紙 1</span></summary><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">埼玉新聞</div><a class="sr" href="https://www.google.com/search?q=%E5%9F%BC%E7%8E%89%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>千葉県<span class="cnt">迷子の欄 1件</span></summary><p class="sub">✅ 迷子を載せられる欄を確認できたもの</p><div class="bd-item"><b>ちいき新聞(地域新聞社・千葉県と茨城県)</b><span class="mk ask">料金は問い合わせ</span><p>千葉県・茨城県の地域情報紙です。迷子のペットのお知らせも載せられます(迷子の犬や小鳥の例があります)。無料の枠は地域のイベント用なので、迷子は料金がかかるかもしれません。問い合わせフォームから申し込むと、営業の担当者から連絡があります。</p><div class="chk">2026/11確認</div> <a class="lk" href="https://chiikinews.co.jp/faq/magazine/" target="_blank" rel="noopener">公式ページ</a></div><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">千葉日報</div><a class="sr" href="https://www.google.com/search?q=%E5%8D%83%E8%91%89%E6%97%A5%E5%A0%B1%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>東京都<span class="cnt">地元紙 1</span></summary><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">東京新聞</div><a class="sr" href="https://www.google.com/search?q=%E6%9D%B1%E4%BA%AC%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>神奈川県<span class="cnt">地元紙 1</span></summary><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">神奈川新聞</div><a class="sr" href="https://www.google.com/search?q=%E7%A5%9E%E5%A5%88%E5%B7%9D%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><h3 class="rg">甲信越・北陸</h3><details class="pref"><summary>山梨県<span class="cnt">地元紙 1</span></summary><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">山梨日日新聞</div><a class="sr" href="https://www.google.com/search?q=%E5%B1%B1%E6%A2%A8%E6%97%A5%E6%97%A5%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>長野県<span class="cnt">地元紙 4</span></summary><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">信濃毎日新聞</div><a class="sr" href="https://www.google.com/search?q=%E4%BF%A1%E6%BF%83%E6%AF%8E%E6%97%A5%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div><div class="st"><div class="nm">長野日報</div><a class="sr" href="https://www.google.com/search?q=%E9%95%B7%E9%87%8E%E6%97%A5%E5%A0%B1%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div><div class="st"><div class="nm">南信州新聞</div><a class="sr" href="https://www.google.com/search?q=%E5%8D%97%E4%BF%A1%E5%B7%9E%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div><div class="st"><div class="nm">市民タイムス</div><a class="sr" href="https://www.google.com/search?q=%E5%B8%82%E6%B0%91%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%B9%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>新潟県<span class="cnt">地元紙 1</span></summary><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">新潟日報</div><a class="sr" href="https://www.google.com/search?q=%E6%96%B0%E6%BD%9F%E6%97%A5%E5%A0%B1%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>富山県<span class="cnt">迷子の欄 1件</span></summary><p class="sub">✅ 迷子を載せられる欄を確認できたもの</p><div class="bd-item"><b>北日本新聞「みんなの伝言板 るんるん」</b><span class="mk old">有料</span><p>探し物やお祝いなど、誰でも気軽に載せられる伝言板です。「迷いペットさがし」はパーソナルで、1行550円(3行で1,650円)です。写真はフルカラーで、大2,750円・小1,375円です(どれも税込み)。掲載日は毎週日曜・木曜から選べて、締め切りは日曜掲載が金曜日の正午、木曜掲載が火曜日の正午です。ネットのフォームか、専用の原稿用紙(郵送・持参・FAX)で申し込み、入金が確認できてから載ります。問い合わせは「るんるん」係(076-445-3320、9時〜17時)です。</p><div class="chk">2026/11確認</div> <a class="lk" href="https://webun.jp/ud/mediabusiness/page/runrun" target="_blank" rel="noopener">公式ページ</a></div><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">北日本新聞</div><a class="sr" href="https://www.google.com/search?q=%E5%8C%97%E6%97%A5%E6%9C%AC%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div><div class="st"><div class="nm">富山新聞</div><a class="sr" href="https://www.google.com/search?q=%E5%AF%8C%E5%B1%B1%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>石川県<span class="cnt">地元紙 2</span></summary><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">北國新聞</div><a class="sr" href="https://www.google.com/search?q=%E5%8C%97%E5%9C%8B%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div><div class="st"><div class="nm">北陸中日新聞</div><a class="sr" href="https://www.google.com/search?q=%E5%8C%97%E9%99%B8%E4%B8%AD%E6%97%A5%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>福井県<span class="cnt">地元紙 2</span></summary><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">福井新聞</div><a class="sr" href="https://www.google.com/search?q=%E7%A6%8F%E4%BA%95%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div><div class="st"><div class="nm">日刊県民福井</div><a class="sr" href="https://www.google.com/search?q=%E6%97%A5%E5%88%8A%E7%9C%8C%E6%B0%91%E7%A6%8F%E4%BA%95%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><h3 class="rg">東海</h3><details class="pref"><summary>岐阜県<span class="cnt">地元紙 1</span></summary><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">岐阜新聞</div><a class="sr" href="https://www.google.com/search?q=%E5%B2%90%E9%98%9C%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>静岡県<span class="cnt">迷子の欄 1件</span></summary><p class="sub">✅ 迷子を載せられる欄を確認できたもの</p><div class="bd-item"><b>静岡新聞「アドポスト」</b><span class="mk old">有料</span><p>静岡新聞に毎日載る個人向けのお知らせ欄です。迷子のペットは「捜しています」のコーナーで、どなたでも載せられます。1行(18文字)1,100円で、2行から申し込めます。保護している方は「預かっています」のコーナー(1行550円)が使えます。申し込んだあと、アドポスト係から確認の電話があります。掲載日の前日までに銀行振込で支払います。</p><div class="chk">2026/11確認</div> <a class="lk" href="https://www.edi-s.co.jp/annai/price.html" target="_blank" rel="noopener">公式ページ</a></div><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">静岡新聞</div><a class="sr" href="https://www.google.com/search?q=%E9%9D%99%E5%B2%A1%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>愛知県<span class="cnt">迷子の欄 1件</span></summary><p class="sub">✅ 迷子を載せられる欄を確認できたもの</p><div class="bd-item"><b>東愛知新聞(豊橋・豊川・蒲郡・田原・奥三河)</b><span class="mk ask">記事にしてくれた例あり・問い合わせ</span><p>迷子の犬を探している記事を、Web版と公式X(<a href="https://x.com/Higasiaichinews" target="_blank" rel="noopener">@Higasiaichinews</a>)で載せてくれたことがあります。申し込み方や料金の案内は見つからなかったので、新聞社に問い合わせてください。</p><div class="chk">2026/11確認</div> <a class="lk" href="https://higashiaichi.jp/" target="_blank" rel="noopener">公式ページ</a></div><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">中日新聞</div><a class="sr" href="https://www.google.com/search?q=%E4%B8%AD%E6%97%A5%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div><div class="st"><div class="nm">東愛知新聞</div><a class="sr" href="https://www.google.com/search?q=%E6%9D%B1%E6%84%9B%E7%9F%A5%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div><div class="st"><div class="nm">東海日日新聞</div><a class="sr" href="https://www.google.com/search?q=%E6%9D%B1%E6%B5%B7%E6%97%A5%E6%97%A5%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>三重県<span class="cnt">地元紙 1</span></summary><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">伊勢新聞</div><a class="sr" href="https://www.google.com/search?q=%E4%BC%8A%E5%8B%A2%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><h3 class="rg">近畿</h3><details class="pref"><summary>滋賀県<span class="cnt">迷子の欄 1件</span></summary><p class="sub">✅ 迷子を載せられる欄を確認できたもの</p><div class="bd-item"><b>滋賀報知新聞「おたずねペット係」</b><span class="mk ask">新聞社に電話で確認</span><p>東近江市を中心に配られている地域の新聞で、迷子ペットの窓口「おたずねペット係」があります。載せ方や料金は、電話(0748-23-1111)で聞いてください。</p><div class="chk">2026/11確認</div> <a class="lk" href="https://shigahochi.co.jp/" target="_blank" rel="noopener">公式ページ</a></div><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">京都新聞</div><a class="sr" href="https://www.google.com/search?q=%E4%BA%AC%E9%83%BD%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div><div class="st"><div class="nm">滋賀報知新聞</div><a class="sr" href="https://www.google.com/search?q=%E6%BB%8B%E8%B3%80%E5%A0%B1%E7%9F%A5%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>京都府<span class="cnt">地元紙 1</span></summary><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">京都新聞</div><a class="sr" href="https://www.google.com/search?q=%E4%BA%AC%E9%83%BD%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>大阪府<span class="cnt">地元紙 0</span></summary><p class="sub">📰 地元の新聞</p><div class="none">県全体の地元紙はありません。全国紙の地域版や、タウン誌を探してみてください。</div></details><details class="pref"><summary>兵庫県<span class="cnt">迷子の欄 1件</span></summary><p class="sub">✅ 迷子を載せられる欄を確認できたもの</p><div class="bd-item"><b>神戸新聞「情報K示板」</b><span class="mk old">有料</span><p>個人が非営利のお知らせを載せられる欄で、「ペット(探しています)」の欄があります。1行(15文字)525円、小さい画像を付けると3,150円です(税込)。</p><div class="chk">2026/11確認</div> <a class="lk" href="https://www.kobe-np.co.jp/ad-data/kyujin/f_kobe.htm" target="_blank" rel="noopener">公式ページ</a></div><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">神戸新聞</div><a class="sr" href="https://www.google.com/search?q=%E7%A5%9E%E6%88%B8%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>奈良県<span class="cnt">地元紙 1</span></summary><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">奈良新聞</div><a class="sr" href="https://www.google.com/search?q=%E5%A5%88%E8%89%AF%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>和歌山県<span class="cnt">地元紙 3</span></summary><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">紀伊民報</div><a class="sr" href="https://www.google.com/search?q=%E7%B4%80%E4%BC%8A%E6%B0%91%E5%A0%B1%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div><div class="st"><div class="nm">わかやま新報</div><a class="sr" href="https://www.google.com/search?q=%E3%82%8F%E3%81%8B%E3%82%84%E3%81%BE%E6%96%B0%E5%A0%B1%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div><div class="st"><div class="nm">熊野新聞</div><a class="sr" href="https://www.google.com/search?q=%E7%86%8A%E9%87%8E%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><h3 class="rg">中国・四国</h3><details class="pref"><summary>鳥取県<span class="cnt">地元紙 1</span></summary><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">日本海新聞</div><a class="sr" href="https://www.google.com/search?q=%E6%97%A5%E6%9C%AC%E6%B5%B7%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>島根県<span class="cnt">迷子の欄 1件</span></summary><p class="sub">✅ 迷子を載せられる欄を確認できたもの</p><div class="bd-item"><b>山陰中央新報「さんさん」</b><span class="mk ask">料金は問い合わせ</span><p>山陰中央新報の、文字だけの伝言板です。お祝いや告知などを安く載せられます。迷子のペットを載せられるかは、問い合わせてください。</p><div class="chk">2026/11確認</div> <a class="lk" href="https://www.dailysanin.co.jp/np" target="_blank" rel="noopener">公式ページ</a></div><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">山陰中央新報</div><a class="sr" href="https://www.google.com/search?q=%E5%B1%B1%E9%99%B0%E4%B8%AD%E5%A4%AE%E6%96%B0%E5%A0%B1%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div><div class="st"><div class="nm">島根日日新聞</div><a class="sr" href="https://www.google.com/search?q=%E5%B3%B6%E6%A0%B9%E6%97%A5%E6%97%A5%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>岡山県<span class="cnt">迷子の欄 1件</span></summary><p class="sub">✅ 迷子を載せられる欄を確認できたもの</p><div class="bd-item"><b>山陽新聞「サンデメ」</b><span class="mk old">有料</span><p>毎週日曜日の朝刊に、個人のメッセージを載せられる欄です。個人の広告は5行65文字までで1,100円から(税込)。原稿用紙をダウンロードして、サンデメ係(086-803-8250)に申し込みます。</p><div class="chk">2026/11確認</div> <a class="lk" href="https://c.sanyonews.jp/ad/sun.html" target="_blank" rel="noopener">公式ページ</a></div><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">山陽新聞</div><a class="sr" href="https://www.google.com/search?q=%E5%B1%B1%E9%99%BD%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>広島県<span class="cnt">迷子の欄 1件</span></summary><p class="sub">✅ 迷子を載せられる欄を確認できたもの</p><div class="bd-item"><b>中国新聞「生活情報」</b><span class="mk old">有料</span><p>中国新聞に毎週金曜日に載るお知らせ欄で、「尋ね犬・猫など」の見出しがあります。1行(15文字)1,100円で、2行から申し込めます。写真は小2,200円・大3,300円です(写真をつける場合は本文3行以上)。締め切りは掲載の3営業日前(火曜日)の午前11時30分です。申し込みはメディア中国(082-236-2207)か、メールで受け付けています。</p><div class="chk">2026/11確認</div> <a class="lk" href="https://www.ad-chugoku.com/adrate/" target="_blank" rel="noopener">公式ページ</a></div><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">中国新聞</div><a class="sr" href="https://www.google.com/search?q=%E4%B8%AD%E5%9B%BD%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>山口県<span class="cnt">地元紙 2</span></summary><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">山口新聞</div><a class="sr" href="https://www.google.com/search?q=%E5%B1%B1%E5%8F%A3%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div><div class="st"><div class="nm">宇部日報</div><a class="sr" href="https://www.google.com/search?q=%E5%AE%87%E9%83%A8%E6%97%A5%E5%A0%B1%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>徳島県<span class="cnt">地元紙 1</span></summary><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">徳島新聞</div><a class="sr" href="https://www.google.com/search?q=%E5%BE%B3%E5%B3%B6%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>香川県<span class="cnt">迷子の欄 1件</span></summary><p class="sub">✅ 迷子を載せられる欄を確認できたもの</p><div class="bd-item"><b>四国新聞「パネット」</b><span class="mk old">有料</span><p>四国新聞の土曜・日曜の紙面に載る、伝言板のようなお知らせ欄です。ペットの捜しものは「メッセージ」として載せられます。1行(13文字)330円で、3行から申し込めます。写真をつける場合は1枚2,200円です。申し込みは電話・ネット・FAX・郵送・持参で、締め切りは毎週木曜日の午後3時です(写真は木曜日までに郵送か持参)。</p><div class="chk">2026/11確認</div> <a class="lk" href="https://www.shikoku-np.co.jp/panet/" target="_blank" rel="noopener">公式ページ</a></div><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">四国新聞</div><a class="sr" href="https://www.google.com/search?q=%E5%9B%9B%E5%9B%BD%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>愛媛県<span class="cnt">地元紙 1</span></summary><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">愛媛新聞</div><a class="sr" href="https://www.google.com/search?q=%E6%84%9B%E5%AA%9B%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>高知県<span class="cnt">地元紙 1</span></summary><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">高知新聞</div><a class="sr" href="https://www.google.com/search?q=%E9%AB%98%E7%9F%A5%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><h3 class="rg">九州・沖縄</h3><details class="pref"><summary>福岡県<span class="cnt">地元紙 1</span></summary><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">西日本新聞</div><a class="sr" href="https://www.google.com/search?q=%E8%A5%BF%E6%97%A5%E6%9C%AC%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>佐賀県<span class="cnt">迷子の欄 1件</span></summary><p class="sub">✅ 迷子を載せられる欄を確認できたもの</p><div class="bd-item"><b>佐賀新聞「ポスト欄」</b><span class="mk ask">料金は問い合わせ</span><p>迷子のペットを「探しています」「預かっています」として新聞に載せてくれます。サイトには半年間載り、「佐賀新聞社 犬猫動物救い隊」のXでも発信されます(Xには電話番号や氏名は出ません)。メール・FAX・郵送で、いなくなった日時と場所、種類、特徴、連絡先、写真などを送ります。料金は書いていないので、心配なときは問い合わせてください(0952-28-2121)。</p><div class="chk">2026/11確認</div> <a class="lk" href="https://www.saga-s.co.jp/list/info/post/maigo" target="_blank" rel="noopener">公式ページ</a></div><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">佐賀新聞</div><a class="sr" href="https://www.google.com/search?q=%E4%BD%90%E8%B3%80%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>長崎県<span class="cnt">地元紙 1</span></summary><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">長崎新聞</div><a class="sr" href="https://www.google.com/search?q=%E9%95%B7%E5%B4%8E%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>熊本県<span class="cnt">迷子の欄 1件</span></summary><p class="sub">✅ 迷子を載せられる欄を確認できたもの</p><div class="bd-item"><b>熊本日日新聞「くまにちタウンパケット」</b><span class="mk old">有料</span><p>スマホやパソコンから申し込むと、新聞とサイトに載ります。「さがしています」「預かっています」の分類があります。個人のお知らせは3行(40文字)1,100円、1行ふえるごとに330円、写真は1,100円です。原稿は掲載の前の営業日の正午までに送ります。</p><div class="chk">2026/11確認</div> <a class="lk" href="https://pocket.kumanichi.com/" target="_blank" rel="noopener">公式ページ</a></div><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">熊本日日新聞</div><a class="sr" href="https://www.google.com/search?q=%E7%86%8A%E6%9C%AC%E6%97%A5%E6%97%A5%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>大分県<span class="cnt">地元紙 1</span></summary><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">大分合同新聞</div><a class="sr" href="https://www.google.com/search?q=%E5%A4%A7%E5%88%86%E5%90%88%E5%90%8C%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>宮崎県<span class="cnt">迷子の欄 1件</span></summary><p class="sub">✅ 迷子を載せられる欄を確認できたもの</p><div class="bd-item"><b>宮崎日日新聞「あどパーク」伝言板</b><span class="mk old">有料</span><p>読者が使える伝言板です。5行で1,100円、6行目からは1行220円、写真は1点1,100円です(税込)。宮崎県・鹿児島県に住んでいる人だけ申し込めます。載せる面や場所は選べません。</p><div class="chk">2026/11確認</div> <a class="lk" href="https://mskad.jp/t_business03.html" target="_blank" rel="noopener">公式ページ</a></div><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">宮崎日日新聞</div><a class="sr" href="https://www.google.com/search?q=%E5%AE%AE%E5%B4%8E%E6%97%A5%E6%97%A5%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div><div class="st"><div class="nm">夕刊デイリー</div><a class="sr" href="https://www.google.com/search?q=%E5%A4%95%E5%88%8A%E3%83%87%E3%82%A4%E3%83%AA%E3%83%BC%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>鹿児島県<span class="cnt">迷子の欄 1件</span></summary><p class="sub">✅ 迷子を載せられる欄を確認できたもの</p><div class="bd-item"><b>南日本新聞「ピコ」</b><span class="mk old">有料</span><p>南日本新聞に毎週火曜日・金曜日に載る「みんなを結ぶ伝言板」です。紙面に載ったあと、次の掲載日までホームページでも見られます。迷子のペットを探すときは「個人メッセージ」で、4行(1行13文字)まで1,100円(税別)、5行目からは1行440円(税別)増しです。写真は3,300円(税別)です。料金は申し込みページの「申込書ダウンロード」のPDFに載っているので、申し込む前に確かめてください。ホームページのフォーム・電話・FAX・メールなどで申し込めます。締め切りは、火曜日に載せるなら前の週の木曜日15時、金曜日に載せるなら火曜日15時です。</p><div class="chk">2026/11確認</div> <a class="lk" href="https://373news.com/_koukoku/pico/" target="_blank" rel="noopener">公式ページ</a></div><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">南日本新聞</div><a class="sr" href="https://www.google.com/search?q=%E5%8D%97%E6%97%A5%E6%9C%AC%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div><div class="st"><div class="nm">南海日日新聞</div><a class="sr" href="https://www.google.com/search?q=%E5%8D%97%E6%B5%B7%E6%97%A5%E6%97%A5%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><details class="pref"><summary>沖縄県<span class="cnt">地元紙 4</span></summary><p class="sub">📰 地元の新聞</p><div class="st"><div class="nm">沖縄タイムス</div><a class="sr" href="https://www.google.com/search?q=%E6%B2%96%E7%B8%84%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%B9%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div><div class="st"><div class="nm">琉球新報</div><a class="sr" href="https://www.google.com/search?q=%E7%90%89%E7%90%83%E6%96%B0%E5%A0%B1%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div><div class="st"><div class="nm">宮古毎日新聞</div><a class="sr" href="https://www.google.com/search?q=%E5%AE%AE%E5%8F%A4%E6%AF%8E%E6%97%A5%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div><div class="st"><div class="nm">八重山毎日新聞</div><a class="sr" href="https://www.google.com/search?q=%E5%85%AB%E9%87%8D%E5%B1%B1%E6%AF%8E%E6%97%A5%E6%96%B0%E8%81%9E%20%E4%BC%9D%E8%A8%80%E6%9D%BF%20%E5%80%8B%E4%BA%BA%20%E5%BA%83%E5%91%8A" target="_blank" rel="noopener">🔎 検索</a></div></details><p class="soon-line">タウン誌・生活情報紙は、確認できたものから少しずつ増やしています。料金や締め切りは変わることがあるので、申し込む前に各社のページで確かめてください🐾</p><div class="back-board"><img src="cat_icon.jpg" alt="ねねここ"><div>迷子の情報を広める方法は<br><a href="spread.html">📣 迷子情報を地域に広める</a> にまとめています</div></div>
+</main>
+<footer>
+  <p>🐾 迷子のペットが早く見つかりますように</p>
+  <p style="margin-top:0.3rem">掲載内容は各自治体の公式情報をご確認ください</p>
+
+  <p style="text-align:center;margin:1rem 0 1.2rem;font-size:.85rem;color:#3d3d3d">🐾 ここまでに来てくれた人の数 <img src="https://hits.sh/nenekoko3.github.io/maigo-pet/news.html.svg?style=flat-square&label=%E8%A8%AA%E5%95%8F&color=008793&extraCount=0" alt="訪問カウンター" style="vertical-align:middle;margin-left:.3rem;height:20px"></p>
+</footer>
+</body>
+</html>
