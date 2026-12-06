@@ -198,6 +198,7 @@ footer{text-align:center;padding:1.5rem;font-size:0.72rem;color:#555;border-top:
 .pz-swatch{display:flex;gap:0.5rem;flex-wrap:wrap;}
 .pz-swatch button{width:2.4rem;height:2.4rem;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #ccd;cursor:pointer;}
 .pz-swatch button.on{box-shadow:0 0 0 3px #333;}
+.pz-swatch button.same{background:#fff!important;width:auto;padding:0 .7rem;border-radius:999px;font-family:var(--font);font-weight:700;font-size:.85rem;color:#333}
 .pz-file{display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;}
 .pz-btn{font-family:var(--font);font-weight:700;font-size:0.95rem;border:none;border-radius:999px;padding:0.7rem 1.2rem;cursor:pointer;}
 .pz-btn.main{background:#e0568c;color:#fff;}
@@ -276,8 +277,10 @@ body{-webkit-text-stroke:.25px currentColor}/*title-nostroke*/.ck-reset,.coming-
         <input type="file" id="photo" accept="image/*">
         <button type="button" class="pz-btn sub" id="photoClear">写真を外す</button>
       </div>
-      <label>色</label>
+      <label>色<small>上の帯・わく</small></label>
       <div class="pz-swatch" id="theme"></div>
+      <label>2色目<small>下の連絡先・帯（「同じ」なら1色）</small></label>
+      <div class="pz-swatch" id="theme2"></div>
       <label class="pz-chk"><input type="checkbox" id="rwd"> 「情報提供をお願いします」の帯を大きく入れる</label>
     </section>
     <section class="pz-card pz-prev">
@@ -308,11 +311,15 @@ var W=1240,H=1754;
 var cv=document.getElementById('cv'),ctx=cv.getContext('2d');
 var $=function(i){return document.getElementById(i);};
 var themes=[['#e74c3c','#fff0ee'],['#f08a24','#fff4e5'],['#ffcc00','#fff8d6','#3a2c00','#8a6500'],['#4fc3f7','#e6f6fe','#07334a','#0a6a99'],['#9be032','#f1fbdc','#2b4300','#4d7a00'],['#2f80d0','#eaf3ff'],['#2e9e6b','#e9f8f0'],['#e0568c','#ffeaf2'],['#6c4fd0','#f1edff'],['#8a5a3c','#f6ece4'],['#2d2d2d','#eeeeee']];
-var st={kind:'lost',th:0,img:null};
+var st={kind:'lost',th:0,th2:-1,img:null};
 var FONT="'M PLUS Rounded 1c','Hiragino Maru Gothic ProN','Noto Sans JP',sans-serif";
 // theme swatches
 var sw=$('theme');
 themes.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.style.background=t[0];b.setAttribute('aria-label','色'+(i+1));if(i==0)b.className='on';b.onclick=function(){st.th=i;[].forEach.call(sw.children,function(c,j){c.className=j==i?'on':'';});draw();};sw.appendChild(b);});
+var sw2=$('theme2');
+(function(){var b=document.createElement('button');b.type='button';b.className='same on';b.textContent='同じ';b.onclick=function(){pick2(-1);};sw2.appendChild(b);})();
+themes.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.style.background=t[0];b.setAttribute('aria-label','2色目 色'+(i+1));b.onclick=function(){pick2(i);};sw2.appendChild(b);});
+function pick2(i){st.th2=i;[].forEach.call(sw2.children,function(c,j){c.classList.toggle('on',j==i+1);});draw();}
 // kind
 [].forEach.call($('kind').children,function(b){b.onclick=function(){st.kind=b.dataset.v;[].forEach.call($('kind').children,function(c){c.className=c===b?'on':'';});
  if(st.kind==='found'){$('dateLabel').textContent='保護した日';$('placeLabel').firstChild.textContent='見つけた場所';}else{$('dateLabel').textContent='いなくなった日';$('placeLabel').firstChild.textContent='場所';}
@@ -326,6 +333,7 @@ function wrap(text,maxW,font){ctx.font=font;var out=[];String(text).split('\n').
 function fitText(text,maxW,size,min,weight){var s=size;while(s>min){ctx.font=weight+' '+s+'px '+FONT;if(ctx.measureText(text).width<=maxW)break;s-=2;}return s;}
 function draw(){
  var T=themes[st.th],main=T[0],pale=T[1],on=T[2]||'#fff',ink=T[3]||T[0],lost=st.kind==='lost';
+ var T2=st.th2<0?T:themes[st.th2],main2=T2[0],on2=T2[2]||'#fff',ink2=T2[3]||T2[0];
  var v=function(i){return $(i).value.trim();};
  ctx.clearRect(0,0,W,H);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
  // frame
@@ -364,10 +372,10 @@ function draw(){
  dp.forEach(function(t){s=fitText(t,W-240,50,28,'700');ctx.font='700 '+s+'px '+FONT;ctx.fillText(t,W/2,y+30);y+=66;});
  // reward band
  var big=$('rwd').checked?'情報提供をお願いします':'',m=v('msg');
- if(big){ctx.fillStyle=main;ctx.globalAlpha=0.13;rr(120,1325,W-240,84,42);ctx.fill();ctx.globalAlpha=1;ctx.fillStyle=ink;s=fitText(big,W-300,52,30,'700');ctx.font='700 '+s+'px '+FONT;ctx.fillText(big,W/2,1368);}
+ if(big){ctx.fillStyle=main2;ctx.globalAlpha=0.13;rr(120,1325,W-240,84,42);ctx.fill();ctx.globalAlpha=1;ctx.fillStyle=ink2;s=fitText(big,W-300,52,30,'700');ctx.font='700 '+s+'px '+FONT;ctx.fillText(big,W/2,1368);}
  if(m){ctx.fillStyle='#555';s=fitText(m,W-240,36,22,'400');ctx.font='400 '+s+'px '+FONT;ctx.fillText(m,W/2,big?1437:1385);}
  // contact
- ctx.fillStyle=main;rr(80,H-290,W-160,214,30);ctx.fill();ctx.fillStyle=on;
+ ctx.fillStyle=main2;rr(80,H-290,W-160,214,30);ctx.fill();ctx.fillStyle=on2;
  var cn=v('cname'),tel=v('tel'),sns=v('sns');
  ctx.font='700 38px '+FONT;ctx.fillText('連絡先'+(cn?'　'+cn:''),W/2,H-250);
  if(tel){s=fitText('☎ '+tel,W-240,92,44,'700');ctx.font='700 '+s+'px '+FONT;ctx.fillText('☎ '+tel,W/2,H-168);}
