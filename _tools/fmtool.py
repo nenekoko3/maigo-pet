@@ -35,7 +35,14 @@ def setst(pref,name,contact=None,x=None,xn=False):
     for p,nm,co,ar,st in stations(s):
         if p==pref and nm==name:
             new=st
-            if contact: new=new.replace('<span>✉️ ー</span>','<a href="%s" target="_blank" rel="noopener">✉️ 問合せ</a>'%contact,1)
+            if contact:
+                if contact.startswith('http://'):
+                    new=new.replace('<span>✉️ ー</span>','<a class="warn" href="%s" target="_blank" rel="noopener">⚠️ 問合せ</a>'%contact,1)
+                    if '<div class="wn">' not in new:
+                        b=new.find('<div class="btns">');e=new.find('</div>',b)+6
+                        new=new[:e]+'<div class="wn">※公式サイトは古い仕組みのページなので、開くときにブラウザの注意の画面が出ることがあります。「サイトへ移動」を押せば見られます</div>'+new[e:]
+                else:
+                    new=new.replace('<span>✉️ ー</span>','<a href="%s" target="_blank" rel="noopener">✉️ 問合せ</a>'%contact,1)
             if x:
                 u=x if x.startswith('http') else 'https://x.com/'+x.lstrip('@')
                 new=new.replace('<span>𝕏 ー</span>','<a href="%s" target="_blank" rel="noopener">𝕏 X</a>'%u,1)
