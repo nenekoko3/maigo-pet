@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5 暗くなる前に捜索｜迷子にしたら｜全国迷子情報リンク集</title>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--font:'M PLUS Rounded 1c',sans-serif;--radius:12px;--border:#dde;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font);background:#f5f7fa;color:#1f1f1f;min-height:100vh;}
+
+header{background:#ffcc00;color:#1f1f1f;padding:1.4rem 1rem 0;}
+.header-inner{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:1rem;padding-bottom:0.8rem;}
+.header-icon{width:62px;height:62px;border-radius:50%;background:white;padding:5px;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,0.3);}
+.header-icon img{width:100%;height:100%;object-fit:contain;border-radius:50%;}
+.header-text h1{font-size:clamp(1.1rem,3.2vw,1.6rem);letter-spacing:0.05em;margin-bottom:0.2rem;}
+.header-text p{font-size:0.8rem;opacity:1;line-height:1.6;}
+
+.tab-nav{max-width:940px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;padding:0.5rem 0.5rem 0;gap:0.35rem;}
+.tab-nav::-webkit-scrollbar{display:none;}
+.tab-btn{display:flex;align-items:center;gap:0.3rem;padding:0.45rem 0.85rem;font-family:var(--font);font-size:0.85rem;font-weight:700;text-decoration:none;border-radius:8px 8px 0 0;white-space:nowrap;transition:all 0.15s;flex-shrink:0;color:#1f1f1f;}
+.tab-btn.soon{opacity:0.55;cursor:default;}
+.tab-btn.t-shelter{background:#c1e0ff;color:#1f1f1f;}
+.tab-btn.t-shelter.active{background:#e8f4ff;color:#1f1f1f;box-shadow:0 -2px 6px rgba(0,0,0,0.15);}
+.tab-btn.t-x{background:#dcd5ff;color:#1f1f1f;}
+.tab-btn.t-x.active{background:#eeeeff;color:#1f1f1f;box-shadow:0 -2px 6px rgba(0,0,0,0.15);}
+.tab-btn.t-tips{background:#ffe0b2;color:#1f1f1f;}
+.tab-btn.t-tips.active{background:#fff3e0;color:#1f1f1f;box-shadow:0 -2px 6px rgba(0,0,0,0.15);}
+.tab-btn.t-found{background:#fff9c4;color:#1f1f1f;}
+.tab-btn.t-board{background:#ffe0b2;color:#1f1f1f;}
+
+main{max-width:900px;margin:0 auto;padding:1.5rem 1rem 4rem;}
+
+/* 緊急バナー */
+.emergency{background:#fff0f0;border:2.5px solid #e74c3c;border-radius:var(--radius);padding:1rem 1.2rem;margin-bottom:1.5rem;text-align:center;}
+.emergency p{font-size:0.88rem;color:#c0392b;line-height:1.8;font-weight:700;}
+
+/* ステップカード */
+.step-card{background:white;border-radius:var(--radius);box-shadow:0 4px 20px rgba(0,0,0,0.1);margin-bottom:1.5rem;overflow:hidden;}
+.step-head{display:flex;align-items:center;gap:1rem;padding:1rem 1.3rem;}
+.step-num{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:700;color:white;flex-shrink:0;}
+.s1 .step-num{background:#e74c3c;}
+.s2 .step-num{background:#e67e22;}
+.s3 .step-num{background:#2980b9;}
+.s4 .step-num{background:#27ae60;}
+.step-title{flex:1;}
+.step-title strong{display:block;font-size:1rem;margin-bottom:0.15rem;}
+.step-title span{font-size:0.78rem;color:#3d3d3d;}
+.step-urgent{background:#e74c3c;color:white;font-size:0.72rem;font-weight:700;padding:0.18rem 0.55rem;border-radius:50px;flex-shrink:0;}
+.step-urgent.orange{background:#e67e22;}
+.step-urgent.blue{background:#2980b9;}
+.step-urgent.green{background:#27ae60;}
+
+.step-body{padding:0 1.3rem 1.2rem;}
+.step-body hr{border:none;border-top:1px solid var(--border);margin:0.8rem 0;}
+
+/* 注意喚起 */
+.alert-box{background:#fff8e1;border-left:4px solid #f39c12;border-radius:0 8px 8px 0;padding:0.7rem 1rem;margin-bottom:0.9rem;font-size:0.82rem;color:#7a4a00;line-height:1.75;}
+.alert-box strong{color:#c0392b;}
+
+/* リンクボタン */
+.link-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0.6rem;margin-bottom:0.8rem;}
+.link-btn{display:flex;align-items:center;gap:0.6rem;padding:0.7rem 1rem;border-radius:10px;text-decoration:none;font-size:0.84rem;font-weight:700;font-family:var(--font);transition:filter 0.13s;}
+.link-btn:hover{filter:brightness(0.88);}
+.link-btn.red{background:#fde8e8;color:#c0392b;border:1.5px solid #f5a0a0;}
+.link-btn.orange{background:#fef3e2;color:#c0560a;border:1.5px solid #f5c87a;}
+.link-btn.blue{background:#ebf4ff;color:#1a4a8a;border:1.5px solid #90c2f5;}
+.link-btn.green{background:#f0fff4;color:#1a5a2a;border:1.5px solid #68d391;}
+.link-btn.dark{background:#333;color:white;border:1.5px solid #333;}
+.link-btn .li{font-size:1.2rem;flex-shrink:0;}
+.link-btn .lt{flex:1;}
+.link-btn .lt span{display:block;font-size:0.7rem;font-weight:400;opacity:1;margin-top:0.1rem;}
+
+/* 都道府県警察リスト */
+.pref-police{margin-top:0.5rem;}
+.pref-police summary{cursor:pointer;font-size:0.84rem;font-weight:700;color:#2980b9;padding:0.5rem 0;list-style:none;}
+.pref-police summary::before{content:"▶ ";}
+.pref-police[open] summary::before{content:"▼ ";}
+.police-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:0.4rem;margin-top:0.6rem;}
+.police-link{display:block;background:#f0f6ff;border:1px solid #bbd4f5;border-radius:8px;padding:0.4rem 0.65rem;font-size:0.78rem;color:#1a4a8a;text-decoration:none;font-family:var(--font);font-weight:700;}
+.police-link:hover{background:#dbeafe;}
+
+/* テンプレ */
+.template-box{background:#f8f8f8;border:1.5px solid #dde;border-radius:10px;padding:1rem 1.1rem;margin-bottom:0.8rem;font-size:0.83rem;line-height:2;position:relative;}
+.template-box pre{white-space:pre-wrap;font-family:var(--font);}
+.copy-btn{position:absolute;top:0.6rem;right:0.6rem;background:#333;color:white;border:none;border-radius:50px;padding:0.28rem 0.75rem;font-size:0.73rem;font-weight:700;cursor:pointer;font-family:var(--font);}
+.copy-btn:hover{background:#111;}
+.copy-btn.copied{background:#27ae60;}
+
+/* ハッシュタグ */
+.tag-list{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.8rem;}
+.tag{background:#e8f4ff;border:1.5px solid #90c2f5;border-radius:50px;padding:0.3rem 0.75rem;font-size:0.8rem;color:#1a4a8a;font-weight:700;cursor:pointer;transition:background 0.13s;}
+.tag:hover{background:#dbeafe;}
+.tag.copied{background:#dcfce7;border-color:#68d391;color:#166534;}
+
+/* 捜索tips */
+.tips-list{list-style:none;padding:0;}
+.tips-list li{display:flex;gap:0.7rem;padding:0.65rem 0;border-bottom:1px solid var(--border);font-size:0.84rem;line-height:1.7;}
+.tips-list li:last-child{border-bottom:none;}
+.tips-list li .ti{font-size:1.3rem;flex-shrink:0;padding-top:0.05rem;}
+.tips-list li strong{display:block;font-weight:700;margin-bottom:0.15rem;}
+
+.coming-soon-btn{display:flex;align-items:center;justify-content:center;gap:0.6rem;background:#f0f0f0;border:2px dashed #bbb;border-radius:var(--radius);padding:0.9rem 1.2rem;text-decoration:none;color:#555;font-size:0.84rem;font-weight:700;margin-top:0.8rem;font-family:var(--font);}
+
+
+/* デカニャン案内カード */
+.tips-hero{background:#1a1a2e;color:#fff;border-radius:var(--radius);padding:1.1rem 1.1rem 1rem;margin-bottom:1.4rem;box-shadow:0 4px 14px rgba(0,0,0,0.28);}
+.th-top{display:flex;align-items:center;gap:1rem;}
+.th-top img{width:76px;height:76px;border-radius:50%;background:#fff;object-fit:cover;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,0.35);}
+.th-top strong{display:block;font-size:1.15rem;line-height:1.5;margin-bottom:0.4rem;}
+.th-top span{display:block;font-size:0.92rem;line-height:1.75;opacity:0.95;}
+.th-steps{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.9rem;}
+.th-steps a{background:#fff;color:#111;text-decoration:none;font-weight:700;font-size:0.92rem;padding:0.45rem 0.9rem;border-radius:999px;}
+.th-steps a b{display:inline-block;background:#e74c3c;color:#fff;border-radius:50%;width:1.4em;height:1.4em;line-height:1.4em;text-align:center;margin-right:0.25rem;font-size:0.85em;}
+.step-card{scroll-margin-top:0.8rem;}
+
+/* 読みやすさ調整 */
+body{line-height:1.8;}
+.header-text p{font-size:0.92rem;}
+.alert-box{font-size:0.96rem;line-height:1.95;}
+.step-title strong{font-size:1.12rem;line-height:1.5;}
+.step-title span{font-size:0.9rem;color:#333;line-height:1.6;}
+.step-urgent{font-size:0.8rem;}
+.step-body{font-size:0.96rem;line-height:1.9;}
+.link-btn{font-size:0.96rem;padding:0.85rem 1rem;}
+.link-btn .lt span{font-size:0.82rem;opacity:1;}
+.template-box{font-size:0.96rem;line-height:2.1;}
+.copy-btn{font-size:0.82rem;padding:0.35rem 0.9rem;}
+.tag{font-size:0.9rem;}
+.tips-list li{font-size:0.96rem;line-height:1.9;}
+.pref-police summary{font-size:0.96rem;}
+.police-link{font-size:0.86rem;}
+.coming-soon-btn{font-size:0.92rem;}
+@media(max-width:640px){.step-head{display:grid;grid-template-columns:48px 1fr;column-gap:1rem;row-gap:0.4rem;align-items:center;}.step-num{grid-row:1/3;align-self:start;}.step-title{grid-column:2;min-width:0;}.step-urgent{grid-column:2;justify-self:start;}.th-top img{width:64px;height:64px;}.th-top strong{font-size:1.05rem;}}
+
+/* 追加カード */
+.cat-head{display:flex;align-items:center;gap:0.8rem;padding:1rem 1.3rem 0.4rem;}
+.cat-head img{width:52px;height:52px;border-radius:50%;background:#fff;object-fit:cover;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,0.3);border:2px solid #eee;}
+.cat-head strong{display:block;font-size:1.12rem;line-height:1.5;}
+.cat-head span{display:block;font-size:0.88rem;color:#3d3d3d;line-height:1.6;}
+.plain-list{list-style:none;padding:0;margin:0.2rem 0 0.4rem;}
+.plain-list li{padding:0.6rem 0;border-bottom:1px solid var(--border);font-size:0.96rem;line-height:1.85;}
+.plain-list li:last-child{border-bottom:none;}
+.check-list{list-style:none;padding:0;margin:0.3rem 0 0.6rem;}
+.check-list li{border-bottom:1px solid var(--border);}
+.check-list li:last-child{border-bottom:none;}
+.check-list label{display:flex;gap:0.8rem;align-items:flex-start;padding:0.8rem 0.2rem;font-size:0.98rem;line-height:1.75;cursor:pointer;}
+.check-list input{width:1.45rem;height:1.45rem;margin-top:0.2rem;flex-shrink:0;accent-color:#e74c3c;}
+.check-list input:checked + span{text-decoration:line-through;color:#666;}
+.ck-note{font-size:0.8rem;color:#4a4a4a;line-height:1.7;}
+.ck-reset{background:#eee;border:none;border-radius:999px;padding:0.4rem 1rem;font-size:0.82rem;font-weight:700;cursor:pointer;font-family:var(--font);}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;margin-bottom:0.9rem;}
+.two-col>div{border-radius:10px;padding:0.8rem 0.9rem;font-size:0.94rem;line-height:1.8;}
+.two-col .dog{background:#fff4e5;border:1.5px solid #f5c87a;}
+.two-col .cat{background:#eef3ff;border:1.5px solid #a8bfe8;}
+.two-col strong{display:block;margin-bottom:0.3rem;font-size:1rem;}
+.two-col ul{padding-left:1.1rem;}
+@media(max-width:640px){.two-col{grid-template-columns:1fr;}}
+
+footer{text-align:center;padding:1.5rem;font-size:0.72rem;color:#555;border-top:1px solid var(--border);}
+/* 新タブ(5つ・全部見える・ページごとの色) */
+.tab-nav{max-width:940px;margin:0 auto;display:flex;gap:4px;overflow:visible;padding:0.5rem 0.4rem 0;}
+.tab-nav .tab-btn{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.1rem;padding:0.5rem 0.1rem 0.5rem;font-size:clamp(0.6rem,2.8vw,0.72rem);line-height:1.25;text-align:center;font-weight:700;text-decoration:none;border-radius:14px 14px 0 0;opacity:1;box-shadow:none;transition:filter 0.15s;}
+.tab-nav .tab-btn .ti{font-size:1.25rem;line-height:1.1;}
+.tab-nav .tab-btn .tl{white-space:nowrap;line-height:1.25;}
+@media(max-width:640px){header .tab-nav,div>.tab-nav{max-width:none;margin:0;padding:0.5rem 0.25rem 0;gap:3px;}.tab-nav .tab-btn{font-size:0.7rem;padding:0.5rem 0 0.45rem;border-radius:12px 12px 0 0;}.tab-nav .tab-btn .ti{font-size:1.3rem;}}
+.tab-nav .tab-btn:hover{filter:brightness(0.96);}
+.tab-nav .tab-btn.t-shelter{background:#cfe9f5;color:#0b5d78;}
+.tab-nav .tab-btn.t-x{background:#dcdcf0;color:#2a2a46;}
+.tab-nav .tab-btn.t-tips{background:#ffdf80;color:#6b4a00;}
+.tab-nav .tab-btn.t-found{background:#ffd3b0;color:#8a3d0a;}
+.tab-nav .tab-btn.t-poster{background:#ffd3e4;color:#8a1f4f;}
+.tab-nav .tab-btn.t-shelter.active{background:#0b7a9b;color:#fff;box-shadow:0 -2px 6px rgba(0,0,0,0.18);}
+.tab-nav .tab-btn.t-x.active{background:#2a2a46;color:#fff;box-shadow:0 -2px 6px rgba(0,0,0,0.18);}
+.tab-nav .tab-btn.t-tips.active{background:#f0a800;color:#3a2600;box-shadow:0 -2px 6px rgba(0,0,0,0.18);}
+.tab-nav .tab-btn.t-found.active{background:#ee7a2e;color:#fff;box-shadow:0 -2px 6px rgba(0,0,0,0.18);}
+.tab-nav .tab-btn.t-poster.active{background:#e0568c;color:#fff;box-shadow:0 -2px 6px rgba(0,0,0,0.18);}
+@media(min-width:641px){.tab-nav .tab-btn .tl br{display:none;}.tab-nav .tab-btn{flex-direction:row;gap:0.4rem;font-size:0.92rem;padding:0.6rem 0.8rem;}.tab-nav .tab-btn .ti{font-size:1.1rem;}}
+/* 色の統一：デカニャンのボードに合わせて、はっきりした色に */
+.alert-box{background:#1a1a2e!important;color:#fff!important;border:none!important;border-radius:var(--radius)!important;padding:0.9rem 1.1rem!important;}
+.alert-box strong,.alert-box b{color:#ffd54f!important;}
+.alert-box a{color:#ffd54f!important;}
+.emergency{background:#c0392b!important;border:none!important;border-radius:var(--radius)!important;}
+.emergency p{color:#fff!important;}
+.emergency b,.emergency strong{color:#ffe27a!important;}
+.link-btn,.link-btn.red,.link-btn.orange,.link-btn.blue,.link-btn.green,.link-btn.dark{border:none!important;color:#fff!important;}
+.link-btn.red{background:#d6453a!important;}
+.link-btn.orange{background:#e8821e!important;}
+.link-btn.blue{background:#2f6fb5!important;}
+.link-btn.green{background:#2e9e6b!important;}
+.link-btn.dark{background:#1a1a2e!important;}
+.link-btn[style*="ffe3ee"]{background:#e0568c!important;}
+.link-btn[style*="background:white"]{background:#2f6fb5!important;}
+.link-btn .lt span{opacity:1!important;}
+.tag{background:#2f6fb5!important;border-color:#2f6fb5!important;color:#fff!important;}
+.police-link{background:#fff!important;border:2px solid #1a1a2e!important;color:#1a1a2e!important;font-weight:700;}
+.police-link:hover{background:#eef0ff!important;}
+.th-police{background:#1a1a2e;color:#fff;border-radius:var(--radius);padding:0.9rem 1.1rem;margin-top:1rem;font-size:0.96rem;line-height:1.9;}
+.th-police strong{display:block;color:#ffd54f;font-size:1.02rem;margin-bottom:0.2rem;}
+.th-police b{color:#ffd54f;}
+/* やさしい黄色ボード（読みやすく） */
+.alert-box{background:#fff6c9!important;color:#4a3b00!important;border:none!important;border-left:5px solid #f5b800!important;border-radius:0 12px 12px 0!important;font-weight:400!important;}
+.alert-box strong,.alert-box b{color:#a14a00!important;font-weight:700!important;}
+.alert-box a{color:#1a4a8a!important;}
+.emergency{background:#fff3f0!important;border:2px solid #e0685c!important;}
+.emergency p{color:#8a2a20!important;font-weight:500!important;}
+.emergency b,.emergency strong{color:#c0392b!important;font-weight:700!important;}
+.th-police{background:#fff6c9;color:#4a3b00;border:2px solid #f5b800;font-weight:400;}
+.th-police strong{color:#a14a00;}
+.th-police b{color:#a14a00;}
+.tips-hero{background:#ffd84a!important;color:#3a2c00!important;box-shadow:0 4px 14px rgba(180,130,0,0.3)!important;}
+.tips-hero .th-top span,.tips-hero .th-top strong{color:#3a2c00!important;}
+.tips-hero .th-choose a,.tips-hero .th-steps a{background:#fff!important;color:#3a2c00!important;}
+/* 迷子にしたら：黄色で統一 */
+.step-card{border-top-color:#f5b800!important;}
+.step-num,.s1 .step-num,.s2 .step-num,.s3 .step-num,.s4 .step-num{background:#f5b800!important;color:#3a2c00!important;}
+.step-urgent,.step-urgent.orange,.step-urgent.blue,.step-urgent.green{background:#f5b800!important;color:#3a2c00!important;}
+.link-btn,.link-btn.red,.link-btn.orange,.link-btn.blue,.link-btn.green,.link-btn.dark{background:#ffd84a!important;color:#3a2c00!important;}
+.link-btn[style*="ffe3ee"]{background:#e0568c!important;color:#fff!important;}
+.tag{background:#f5b800!important;border-color:#f5b800!important;color:#3a2c00!important;}
+.police-link{border-color:#f5b800!important;color:#5a4300!important;}
+.emergency{background:#fff6c9!important;border:2px solid #f5b800!important;}
+.emergency p{color:#5a4300!important;}
+.emergency b,.emergency strong{color:#a14a00!important;}
+.th-steps a b{background:#f5b800!important;color:#3a2c00!important;}
+.tips-list li .ti,.plain-list li::marker{color:#c78a00;}
+
+/* ひらく・とじる */
+details.fold>summary{list-style:none;cursor:pointer;position:relative;padding-right:3.4rem!important}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary .fold-ic{position:absolute;right:1rem;top:1.1rem;width:2rem;height:2rem;border-radius:50%;background:var(--fold,#e74c3c);color:#fff;display:grid;place-items:center;font-size:1.1rem;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+details.fold>summary .fold-ic::before{content:"＋"}
+details.fold[open]>summary .fold-ic::before{content:"－"}
+.fold-hint{font-size:.88rem;color:#3d3d3d;margin:.2rem .3rem .7rem}
+/* ニャンの案内ボード */
+.go-board{background:#1a1a2e;color:#fff;border-radius:var(--radius);padding:1.1rem;margin:1.4rem 0;box-shadow:0 4px 14px rgba(0,0,0,.28)}
+.go-board .gb-top{display:flex;gap:1rem;align-items:center}
+.go-board .gb-top img{width:56px;height:56px;border-radius:50%;background:#fff;object-fit:cover;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.go-board .gb-top strong{display:block;font-size:1.05rem;line-height:1.5;color:#ffd54f;margin-bottom:.2rem}
+.go-board .gb-top span{display:block;font-size:.9rem;line-height:1.7}
+.go-list{display:grid;gap:.55rem;margin-top:.9rem}
+.go-list a,.go-list div{display:flex;align-items:center;gap:.8rem;text-decoration:none;color:#fff;border-radius:12px;padding:.65rem .85rem;font-weight:700;line-height:1.45;font-size:1rem}
+.go-list .ic{font-size:1.45rem;flex-shrink:0}
+.go-list small{display:block;font-weight:400;font-size:.8rem;opacity:.95;margin-top:2px}
+.go-list div.gcard{display:block;padding:.65rem .85rem .75rem}
+.go-list .gcard a.gc-main{display:flex;align-items:center;gap:.8rem;padding:0;border-radius:0;color:#fff;background:none}
+.go-list div.gc-chips{display:flex;flex-wrap:wrap;gap:.35rem;padding:.5rem 0 0 2.25rem;border-radius:0;font-weight:400}
+.go-list .gc-chips a{display:inline-block;padding:.15rem .6rem;border-radius:999px;background:rgba(255,255,255,.22);color:#fff;font-size:.8rem;font-weight:700;line-height:1.6;text-decoration:none}
+.go-list .gc-chips a:active{background:rgba(255,255,255,.4)}
+.go-list .ar{margin-left:auto;font-size:1.15rem}
+.go-list .g-search{background:#1f9a63}.go-list .g-guard{background:#6c45c9}.go-list .g-spread{background:#3a3a55;color:#cfcfe0}
+.go-list .soon{display:inline-block;font-size:.72rem;background:#fff;color:#3a3a55;border-radius:999px;padding:0 .5rem;margin-left:.3rem;vertical-align:middle}
+:root{--fold:#e74c3c}
+/* ひらく・とじる: すっきり版 */
+details.fold.step-card{margin-bottom:.6rem!important}
+details.fold>summary.step-head{display:grid!important;grid-template-columns:42px minmax(0,1fr);column-gap:.8rem;row-gap:.2rem;align-items:center;padding:.8rem 3.3rem .8rem 1rem!important}
+details.fold>summary .step-num{grid-row:1/3;align-self:start;width:42px!important;height:42px!important;font-size:1.1rem!important}
+details.fold>summary .step-title{grid-column:2;min-width:0}
+details.fold>summary .step-title strong{font-size:1.05rem!important;line-height:1.45;margin-bottom:0}
+details.fold>summary .step-title span{display:block;font-size:.86rem!important;line-height:1.55!important}
+details.fold>summary .badge,details.fold>summary .step-urgent{grid-column:2;justify-self:start;font-size:.72rem!important;padding:.1rem .55rem!important;margin:0!important}
+details.fold>summary.cat-head{padding:.8rem 3.3rem .8rem 1rem!important;gap:.7rem}
+details.fold>summary.cat-head img{width:42px!important;height:42px!important}
+details.fold>summary.cat-head strong{font-size:1.05rem!important}
+details.fold>summary.cat-head span{font-size:.86rem!important}
+details.fold>summary .fold-ic{top:.85rem!important;width:1.8rem!important;height:1.8rem!important}
+.step-group{background:#fff;border-radius:var(--radius);box-shadow:0 2px 12px rgba(0,0,0,.08);overflow:hidden;margin-bottom:1.3rem}
+.step-group .sg-title{margin:0;padding:.9rem 1rem .3rem;font-size:1.1rem;font-weight:700;line-height:1.45}
+.step-group .sg-hint{margin:0;padding:0 1rem .5rem;font-size:.85rem;color:#4a4a4a}
+.step-group>details.fold.step-card{margin:0!important;border-radius:0!important;box-shadow:none!important;border:0!important;border-top:1px solid #ececf3!important}
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin:0 0 1.2rem}
+.toc a{text-decoration:none;color:#222;background:#fff;border-radius:12px;padding:.65rem .6rem;font-weight:700;font-size:.92rem;line-height:1.4;display:flex;gap:.5rem;align-items:center;box-shadow:0 1px 6px rgba(0,0,0,.08);border-left:6px solid var(--toc)}
+.toc a .ic{font-size:1.3rem;flex-shrink:0}
+.toc a:last-child:nth-child(odd){grid-column:1/-1}
+:root{--toc:#f0a800}
+details.fold>summary .sum-btn{grid-column:2;justify-self:start;display:inline-block;margin-top:.35rem;background:#e0568c;color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;border-radius:999px;padding:.4rem 1rem;box-shadow:0 2px 6px rgba(224,86,140,.35)}
+.link-btn.nyan-link{background:#0b7a9b!important;color:#fff!important;border:none!important;box-shadow:0 3px 10px rgba(11,122,155,.35)}
+.link-btn.nyan-link .li img{width:46px;height:46px;border-radius:50%;background:#fff;object-fit:cover;display:block}
+.link-btn.nyan-link .lt{font-size:1.02rem}
+.sub-nav{max-width:940px;margin:0 auto;display:flex;gap:4px;padding:0 .25rem .35rem}
+.sub-btn{flex:1 1 0;min-width:0;text-align:center;text-decoration:none;font-weight:700;font-size:clamp(.68rem,3vw,.8rem);line-height:1.3;padding:.45rem .1rem;border-radius:0 0 12px 12px;color:#fff!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-search{background:#1f9a63}.s-spread{background:#0b7a9b}.s-guard{background:#6c45c9}
+.sub-btn.active{box-shadow:inset 0 -4px 0 #ffd54f}
+body{-webkit-text-stroke:.25px currentColor}/*title-nostroke*/.alert-box b,.alert-box strong,.ck-reset,.coming-soon-btn,.copy-btn,.emergency b,.emergency p,.emergency strong,.go-list a,.go-list div,.link-btn,.police-link,.pref-police summary,.step-group .sg-title,.step-num,.step-urgent,.sub-btn,.tab-btn,.tab-nav .tab-btn,.tag,.th-steps a,.tips-list li strong,.toc a,[style*="font-weight:700"],[style*="font-weight:800"],[style*="font-weight:bold"],b,details.fold>summary .fold-ic,details.fold>summary .sum-btn,h1,h2,h3,h4,strong,th{-webkit-text-stroke:0}.alert-box,.go-list small,.link-btn .lt span,.th-police{-webkit-text-stroke:.25px currentColor}/*tabcolors*/.tab-nav .tab-btn.t-shelter{background:#0b7a9b!important;color:#fff!important}.tab-nav .tab-btn.t-x{background:#222!important;color:#fff!important}.tab-nav .tab-btn.t-tips{background:#ffcc00!important;color:#4a3500!important}.tab-nav .tab-btn.t-found{background:#ff6600!important;color:#fff!important}.tab-nav .tab-btn.t-poster{background:#ffb3cf!important;color:#7a1640!important}.tab-nav .tab-btn.active{box-shadow:inset 0 0 0 3px #fff!important}.s-spread{background:#1c7ed6!important}.sub-btn{white-space:normal!important}.sub-btn.active{box-shadow:inset 0 0 0 3px #fff!important}/*tabactive*/.tab-nav .tab-btn.active,.sub-btn.active{box-shadow:none!important;background:#fff!important}.tab-nav .tab-btn.t-shelter.active{color:#0b7a9b!important}.tab-nav .tab-btn.t-x.active{color:#222!important}.tab-nav .tab-btn.t-tips.active{color:#9a6f00!important}.tab-nav .tab-btn.t-found.active{color:#e65c00!important}.tab-nav .tab-btn.t-poster.active{color:#c2185b!important}.sub-btn.s-search.active{color:#1f9a63!important}.sub-btn.s-spread.active{color:#1c7ed6!important}.sub-btn.s-guard.active{color:#6c45c9!important}/*subfit*/.sub-btn{white-space:nowrap!important;text-overflow:clip!important;font-size:clamp(.6rem,3.3vw,.8rem)!important;letter-spacing:-.02em;padding-left:2px!important;padding-right:2px!important}/*topnav2*/.top-btn.t-news{background:#4dd0e1!important;color:#063b44!important}.top-btn.t-news.active{background:#fff!important;color:#0b8a9b!important}header .tab-nav{padding-top:0!important}.top-nav{padding-bottom:0!important}/*topnav*/.top-nav{max-width:940px;margin:0 auto;display:flex;gap:4px;padding:.35rem .4rem 0}.top-btn{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:.3rem;font-size:.78rem;font-weight:700;text-decoration:none;color:#fff!important;background:#e8384f;border-radius:12px 12px 0 0;padding:.32rem .5rem;line-height:1.3;-webkit-text-stroke:0}.top-btn.active{background:#fff!important;color:#e8384f!important}@media(max-width:640px){header .top-nav{margin:0 -1rem;padding:.35rem .25rem 0}}/*cutego*/.cute-go{display:flex;align-items:center;gap:.8rem;margin-top:1.1rem;padding:1rem .9rem 1rem 1rem;border-radius:22px;text-decoration:none;color:#4a3500!important;background:radial-gradient(circle at 92% 18%,rgba(255,255,255,.55) 0 18px,transparent 19px),radial-gradient(circle at 80% 85%,rgba(255,255,255,.4) 0 10px,transparent 11px),linear-gradient(135deg,#fff3b8,#ffd84d);border:2.5px dashed #f0b400;box-shadow:0 4px 0 #f0c040,0 6px 14px rgba(240,180,0,.25);-webkit-text-stroke:0}.cute-go:active{transform:translateY(3px);box-shadow:0 1px 0 #f0c040}.cute-go img{width:58px;height:58px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.12);flex-shrink:0;object-fit:cover}.cg-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:.25rem;line-height:1.45}.cg-t b{font-size:1.02rem}.cg-t span{font-size:.86rem;color:#6b5200}.cg-t em{font-style:normal;white-space:nowrap;align-self:flex-start;font-size:.82rem;font-weight:700;background:#ffb3cf;color:#7a1640;border-radius:999px;padding:.12rem .7rem;margin-top:.15rem}.cg-ar{flex-shrink:0;width:2rem;height:2rem;border-radius:50%;background:#fff;color:#e0a000;display:grid;place-items:center;font-size:1.4rem;font-weight:800;box-shadow:0 1px 4px rgba(0,0,0,.1)}.cute-go.cg-teal{background:radial-gradient(circle at 92% 18%,rgba(255,255,255,.55) 0 18px,transparent 19px),linear-gradient(135deg,#d9f6f2,#7fd8cc);border-color:#0b8a7b;box-shadow:0 4px 0 #2fae9e,0 6px 14px rgba(11,138,123,.2);color:#064a42!important}.cg-teal .cg-t span{color:#0a5c52}.cg-teal .cg-ar{color:#0b8a7b}.cute-go.cg-dark{background:radial-gradient(circle at 92% 18%,rgba(255,255,255,.12) 0 18px,transparent 19px),linear-gradient(135deg,#3a3a52,#1a1a2e);border-color:#8888aa;box-shadow:0 4px 0 #000,0 6px 14px rgba(0,0,0,.25);color:#fff!important}.cg-dark .cg-t span{color:#d6d6e6}.cg-dark .cg-ar{color:#1a1a2e}.cute-go.cg-pink{background:radial-gradient(circle at 92% 18%,rgba(255,255,255,.55) 0 18px,transparent 19px),linear-gradient(135deg,#ffe6f0,#ffadd0);border-color:#e0568c;box-shadow:0 4px 0 #e0568c,0 6px 14px rgba(224,86,140,.25);color:#7a1640!important;margin-bottom:.9rem}.cg-pink .cg-t span{color:#8a1f4f}.cg-pink .cg-t em{background:#fff;color:#c2185b}.cg-pink .cg-ar{color:#e0568c}/*cutego2*/.cute-go .cg-ar{display:none!important}.cute-go{grid-template-columns:auto 1fr!important;grid-template-areas:"img t" "s s" "tg tg"!important;padding:.9rem .9rem!important}.cute-go img{width:2.6rem!important;height:2.6rem!important}.cute-go .cg-t b::after{content:" ›"}.cute-go{display:grid!important;grid-template-columns:auto 1fr auto;grid-template-areas:"img t ar" "s s s" "tg tg tg";column-gap:.7rem;row-gap:.35rem;align-items:center}.cute-go img{grid-area:img;width:3rem!important;height:3rem!important}.cute-go .cg-t{display:contents}.cute-go .cg-t b{grid-area:t;line-height:1.4}.cute-go .cg-t span{grid-area:s}.cute-go .cg-t em{grid-area:tg;white-space:normal!important;justify-self:start;max-width:100%}.cute-go .cg-ar{grid-area:ar}.cute-go.cg-teal{background:radial-gradient(circle at 92% 18%,rgba(255,255,255,.55) 0 18px,transparent 19px),linear-gradient(135deg,#e2f4fa,#8fd0e3)!important;border-color:#0b7a9b!important;box-shadow:0 4px 0 #3b9fbd,0 6px 14px rgba(11,122,155,.2)!important;color:#064a5e!important}.cg-teal .cg-t span{color:#0a566d!important}.cg-teal .cg-ar{color:#0b7a9b!important}.cg-teal .cg-t em{background:#fff!important;color:#0b7a9b!important}/*jumpboard*/.jump-board{background:radial-gradient(circle at 94% 8%,rgba(255,255,255,.6) 0 16px,transparent 17px),linear-gradient(160deg,#fff6cc,#ffe08a);border:2.5px dashed #f0b400;border-radius:22px;padding:1rem .8rem .9rem;margin:0 0 1.3rem;box-shadow:0 4px 0 #f0c040,0 6px 14px rgba(240,180,0,.2)}.jb-head{display:flex;gap:.6rem;align-items:center;margin:0 .2rem .7rem}.jb-head img{width:2.6rem;height:2.6rem;border-radius:50%;border:3px solid #fff;flex-shrink:0}.jb-head b{display:block;font-size:1.05rem;color:#4a3500;-webkit-text-stroke:0}.jb-head span{font-size:.82rem;color:#6b5200}.jb-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.45rem}.jb-list a{display:flex;align-items:center;gap:.6rem;background:#fff;border-radius:14px;padding:.55rem .7rem;text-decoration:none;color:#222!important;box-shadow:0 1px 4px rgba(0,0,0,.08)}.jb-n{flex-shrink:0;width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1rem;color:#fff;background:#e8384f;-webkit-text-stroke:0}.jb-go .jb-n{background:#1f9a63;font-size:.8rem}.jb-end .jb-n{background:#ffe3ee;font-size:1rem}.jb-t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}.jb-t b{font-size:.95rem;-webkit-text-stroke:0}.jb-t small{font-size:.76rem;color:#666}.jb-ar{color:#e0a000;font-weight:800;font-size:1.2rem}.jb-fam{display:block;text-align:center;margin-top:.7rem;font-size:.85rem;font-weight:700;color:#7a4b00!important;text-decoration:none}/*spnav*/.sp-step{margin:0 0 .6rem;font-size:.85rem;font-weight:700;color:#9a6f00}.sp-nav{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:1rem 0 .6rem}.sp-nav a{display:block;text-decoration:none;background:#fff;border:2px solid #f0b400;border-radius:14px;padding:.6rem .7rem;font-weight:700;font-size:.88rem;color:#7a4b00!important;line-height:1.4;-webkit-text-stroke:0}.sp-next{text-align:right;background:#ffe08a!important}.sp-back{display:block;text-align:center;text-decoration:none;background:#fff6cc;border:2.5px dashed #f0b400;border-radius:999px;padding:.6rem;font-weight:700;color:#7a4b00!important;-webkit-text-stroke:0}/*spnav2*/.sp-dots{display:flex;gap:.35rem;justify-content:center;margin:0 0 .8rem}.sp-dots a{width:2.1rem;height:2.1rem;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-weight:800;background:#fff;color:#e8384f!important;border:2px solid #e8384f;-webkit-text-stroke:0}.sp-dots a.on{background:#e8384f;color:#fff!important;transform:scale(1.12)}.sp-dots a.sp-d0{border-color:#ccc;color:#1f9a63!important;font-size:.85rem}.sp-bignext{display:block;margin:1.1rem 0 .6rem;text-decoration:none;text-align:center;background:linear-gradient(135deg,#ff6b7d,#e8384f);color:#fff!important;border-radius:18px;padding:.9rem 1rem;font-weight:800;font-size:1.1rem;box-shadow:0 4px 0 #b0202f;-webkit-text-stroke:0}.sp-bignext small{display:block;font-size:.78rem;font-weight:700;opacity:.85}.sp-sub{display:flex;justify-content:space-between;gap:.5rem;font-size:.85rem}.sp-sub a{color:#7a4b00!important;font-weight:700;text-decoration:none;-webkit-text-stroke:0}</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="header-icon"><img src="cat_icon.jpg" alt="猫アイコン"></div>
+    <div class="header-text">
+      <h1>🚨 迷子にさせたら今すぐやること！</h1>
+      <p>焦らず順番に！早い行動が見つかる確率を上げます</p>
+    </div>
+  </div>
+</header>
+<div style="background:#ffcc00;padding:0;">
+  <nav class="top-nav"><a class="top-btn" href="stations.html">📻 全国のラジオ局・ケーブルテレビ</a><a class="top-btn t-news" href="news.html">📰 新聞・タウン誌</a></nav>
+<nav class="tab-nav">
+    <a class="tab-btn t-shelter" href="index.html"><span class="ti">🐾</span><span class="tl">保健所<br>&nbsp;</span></a>
+    <a class="tab-btn t-x" href="index_x.html"><span class="ti">𝕏</span><span class="tl">X迷子<br>情報</span></a>
+    <a class="tab-btn t-tips active" href="tips.html"><span class="ti">🚨</span><span class="tl">迷子に<br>したら</span></a>
+    <a class="tab-btn t-found" href="found.html"><span class="ti">👀</span><span class="tl">目撃・<br>保護</span></a>
+    <a class="tab-btn t-poster" href="poster.html"><span class="ti">🖼️</span><span class="tl">ポスター<br>&nbsp;</span></a>
+  </nav>
+  <nav class="sub-nav"><a class="sub-btn s-search" href="search.html">🔎 詳しい探し方</a><a class="sub-btn s-spread" href="spread.html">📣 地域に広める</a><a class="sub-btn s-guard" href="guard.html">🛡️ 迷子対策</a></nav>
+</div>
+
+<main>
+<p class="sp-step">🚨 迷子にしたら・手順 5 / 5</p><div class="sp-dots"><a href="tips-first30.html" class="sp-d0">▶</a><a href="tips-step1.html">1</a><a href="tips-step2.html">2</a><a href="tips-step3.html">3</a><a href="tips-step4.html">4</a><a href="tips-step5.html" class="on">5</a><a href="tips-found.html" class="sp-d0">🎉</a></div>
+<details open id="step5" class="fold step-card s4">
+    <summary class="step-head">
+      <div class="step-num">5</div>
+      <div class="step-title">
+        <strong>🔦 暗くなる前に！周辺を念入りに捜索</strong>
+        <span>見落としがちな場所を重点的に</span>
+      </div>
+      <div class="step-urgent green">日没前に！</div>
+    <span class="fold-ic" aria-hidden="true"></span></summary>
+    <div class="step-body">
+      <div class="two-col">
+        <div class="dog"><strong>🐶 犬のとき</strong><ul><li>走って<b>遠くまで</b>行くことがあります</li><li>呼び続けると、怖がって逃げることも。<b>静かに</b>近づきましょう</li><li>いつもの散歩道・公園・川沿いを探す</li><li>暗くなる前に動く</li></ul></div>
+        <div class="cat"><strong>🐱 猫のとき</strong><ul><li>遠くへ行かず、<b>家の近くの物陰</b>にひそむことが多いです</li><li>物置・車の下・庭木・側溝のまわり</li><li>夜の静かな時間に、懐中電灯で<b>目の反射</b>を探す</li><li>呼びすぎず、ごはんの音（缶を開ける音など）で静かに誘う</li></ul></div>
+      </div>
+      <div class="alert-box">
+        ⚠️ <strong>特に側溝・用水路に注意！</strong><br>
+        落ちて這い上がれないワンちゃんが多いです。<br>
+        小さいワンちゃんは<strong>側溝の蓋の裏に前進してしまうことも。蓋の裏まで必ず確認してください。</strong>
+      </div>
+      <ul class="tips-list">
+        <li>
+          <div class="ti">🕳️</div>
+          <div><strong>側溝・用水路の蓋の裏まで確認</strong>小型犬は蓋の裏に入り込んで出られなくなることがあります。懐中電灯で照らしながら確認してください。</div>
+        </li>
+        <li>
+          <div class="ti">🌳</div>
+          <div><strong>茂み・草むら・塀の隙間</strong>怖くて隠れていることが多いです。名前を呼びながらゆっくり確認しましょう。</div>
+        </li>
+        <li>
+          <div class="ti">🌙</div>
+          <div><strong>暗くなったら懐中電灯で目の反射を探す</strong>夜は動物の目が光るので見つけやすくなることも。静かに耳を澄ませて。</div>
+        </li>
+        <li>
+          <div class="ti">🏠</div>
+          <div><strong>近隣住民への声かけ</strong>目撃情報をもらえることがあります。チラシを配ると効果的です。</div>
+        </li>
+        <li>
+          <div class="ti">📷</div>
+          <div><strong>近くの防犯カメラ・ドラレコ映像のお願い</strong>移動方向を絞り込めることがあります。</div>
+        </li>
+      </ul>
+
+      
+    </div>
+  </details>
+<a class="sp-bignext" href="tips-found.html"><small>まだの方は</small>🎉 見つかったら ›</a><div class="sp-sub"><a href="tips-step4.html">‹ 4 チラシを配る</a><a href="tips.html">🚨 順番の一覧</a></div>
+</main>
+<!--snav--><style>.snav{margin:1.8rem auto .4rem;max-width:940px;padding:1rem .8rem 1.1rem;background:linear-gradient(160deg,#fff,#f3f6fb);border:2.5px dashed #c9d3e3;border-radius:22px}.snav h2{display:flex;align-items:center;justify-content:center;gap:.4rem;font-size:1rem;color:#3d3d3d;margin:0 0 .8rem;-webkit-text-stroke:0}.snav h2 img{width:2rem;height:2rem;border-radius:50%}.snav-g{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}.snav-g>a:last-child:nth-child(odd){grid-column:1/-1}.snav-c,.snav-g a{position:relative;background:#fff;border-radius:14px;border-left:6px solid var(--c);box-shadow:0 2px 6px rgba(0,0,0,.08);min-width:0}.snav-g a{display:flex;flex-direction:column;gap:.1rem;padding:.6rem .7rem;text-decoration:none;color:#1f1f1f!important}.snav b{font-size:.92rem;color:var(--c);line-height:1.4;-webkit-text-stroke:0}.snav-g a span{font-size:.74rem;line-height:1.5;color:#444}.snav-bl{display:flex;flex-direction:column;gap:.55rem;margin-top:.55rem}.snav-c{padding:.6rem .7rem .7rem}.snav-c>a{display:flex;justify-content:space-between;align-items:center;text-decoration:none}.snav-c>a i{font-style:normal;color:var(--c);font-weight:800}.snav-ch{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.45rem}.snav-ch a{font-size:.74rem;font-weight:700;text-decoration:none;color:var(--c)!important;background:#f3f5f8;background:color-mix(in srgb,var(--c) 11%,#fff);border-radius:999px;padding:.2rem .6rem;line-height:1.45;-webkit-text-stroke:0}.snav-ch a.here{background:var(--c);color:#fff!important}.snav .here-c,.snav-g a.here{background:var(--c)}.snav-g a.here b,.snav-g a.here span,.snav .here-c>a b,.snav .here-c>a i{color:#fff}.snav .here-c .snav-ch a{background:rgba(255,255,255,.88)}.snav .here-c .snav-ch a.here{background:#fff;color:var(--c)!important;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--c)}.snav-g a.here::after,.snav .here-c::after{content:"いまここ";position:absolute;top:-.55rem;right:.5rem;background:#fff;color:var(--c);border:2px solid var(--c);border-radius:999px;font-size:.66rem;font-weight:800;padding:0 .45rem;line-height:1.5}@media(min-width:700px){.snav-g{grid-template-columns:repeat(5,1fr)}.snav-g>a:last-child:nth-child(odd){grid-column:auto}}</style><nav class="snav"><h2><img src="cat_icon.jpg" alt="">ほかのページへ</h2><div class="snav-g"><a style="--c:#0b7a9b" href="index.html"><b>🏥 保健所リンク集</b><span>都道府県の保健所・センター</span></a><a style="--c:#1a1a2e" href="index_x.html"><b>𝕏 X迷子情報</b><span>都道府県ごとのまとめポスト</span></a><a style="--c:#e0568c" href="poster.html"><b>🖼️ ポスター</b><span>無料で迷子ポスターを作る</span></a><a style="--c:#e8384f" href="stations.html"><b>📻 ラジオ・CATV</b><span>地域の放送局に読んでもらう</span></a><a style="--c:#0b8a9b" href="news.html"><b>📰 新聞・情報誌</b><span>地元紙・タウン誌に載せてもらう</span></a></div><div class="snav-bl"><div class="snav-c here-c" style="--c:#c98a00"><a href="tips.html"><b>🚨 迷子にしたら</b><i>›</i></a><div class="snav-ch"><a href="tips-first30.html">最初の30分</a><a href="tips-step1.html">警察</a><a href="tips-step2.html">保健所</a><a href="tips-step3.html">X・掲示板</a><a href="tips-step4.html">チラシ</a><a class="here" href="tips-step5.html">捜索</a><a href="tips-found.html">見つかったら</a><a href="tips-family.html">ご家族へ</a></div></div><div class="snav-c" style="--c:#e8670c"><a href="found.html"><b>👀 目撃・保護したら</b><i>›</i></a><div class="snav-ch"><a href="found-see.html">目撃したら</a><a href="found.html#protect">警察</a><a href="found.html#f-hokenjo">保健所</a><a href="found.html#f-sns">SNS</a><a href="found-cat.html">猫を見つけたら</a><a href="found-safety.html">保護の安全</a><a href="found-chip.html">マイクロチップ</a><a href="found-shuyo.html">収容されたら</a><a href="found-jirei.html">見つかった例</a></div></div><div class="snav-c" style="--c:#1f9a63"><a href="search.html"><b>🔎 詳しい探し方</b><i>›</i></a><div class="snav-ch"><a href="search-kubiwa.html">首輪が違っても確認を</a><a href="search-chip.html">マイクロチップ</a><a href="search-kind.html">種類別のコツ</a><a href="search-mizo.html">側溝・用水路</a><a href="search-chirashi.html">チラシ</a><a href="search-x.html">Xは捜索優先で</a><a href="search-caution.html">気をつけたいこと</a><a href="search-jichitai.html">自治体の案内</a><a href="taikendan.html">保護の体験談</a><a href="pro.html">くわしい方々</a></div></div><div class="snav-c" style="--c:#1c7ed6"><a href="spread.html"><b>📣 地域に広める</b><i>›</i></a><div class="snav-ch"><a href="spread-keijiban.html">無料の掲示板</a><a href="spread-net.html">ネットの掲示板</a><a href="spread-housou.html">放送</a><a href="spread-shinbun.html">新聞・タウン誌</a><a href="spread-omise.html">お店・病院に貼る</a><a href="spread-byoin.html">貼ってくれる病院</a><a href="spread-tsunagari.html">地域のつながり</a><a href="spread-poster.html">ポスターのコツ</a></div></div><div class="snav-c" style="--c:#6c45c9"><a href="guard.html"><b>🛡️ 迷子対策</b><i>›</i></a><div class="snav-ch"><a href="guard-days.html">花火・地震などの日</a><a href="guard-mon.html">門・玄関</a><a href="guard-kubiwa.html">首輪・迷子札・チップ</a><a href="guard-kuma.html">地域ならではの注意</a><a href="guard-jichitai.html">自治体の資料</a></div></div></div></nav><!--/snav-->
+<footer>
+  <p>🐾 迷子のペットが早く見つかりますように</p>
+  <p style="margin-top:0.3rem">掲載内容は各自治体の公式情報をご確認ください</p>
+
+  <p style="text-align:center;margin:1rem 0 1.2rem;font-size:.85rem;color:#3d3d3d">🐾 ここまでに来てくれた人の数 <img src="https://hits.sh/nenekoko3.github.io/maigo-pet/tips-step5.html.svg?style=flat-square&label=%E8%A8%AA%E5%95%8F&color=008793&extraCount=0" alt="訪問カウンター" style="vertical-align:middle;margin-left:.3rem;height:20px"></p>
+</footer>
+
+<script>
+function copyTemplate(btn) {
+  const pre = btn.nextElementSibling;
+  navigator.clipboard.writeText(pre.textContent).then(() => {
+    btn.textContent = 'コピーした！';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+function copyTag(el) {
+  navigator.clipboard.writeText(el.textContent).then(() => {
+    el.classList.add('copied');
+    const orig = el.textContent;
+    el.textContent = '✅ コピー！';
+    setTimeout(() => { el.textContent = orig; el.classList.remove('copied'); }, 1500);
+  });
+}
+</script>
+<script>
+(function(){
+  var KEY='maigo_first30', list=document.getElementById('ckList'); if(!list) return;
+  var boxes=list.querySelectorAll('input[type=checkbox]');
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'[]');boxes.forEach(function(b,i){b.checked=!!v[i];});}catch(e){}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify([].map.call(boxes,function(b){return b.checked;})));}catch(e){}}
+  boxes.forEach(function(b){b.addEventListener('change',save);});
+  var r=document.getElementById('ckReset'); if(r) r.addEventListener('click',function(){boxes.forEach(function(b){b.checked=false;});save();});
+  load();
+})();
+</script>
+<script>
+(function(){
+  function openTarget(){var id=location.hash.slice(1);if(!id)return;var el=document.getElementById(id);if(el&&el.tagName==='DETAILS'){el.open=true;setTimeout(function(){el.scrollIntoView({block:'start'})},30)}}
+  window.addEventListener('hashchange',openTarget);
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var el=document.getElementById(a.getAttribute('href').slice(1));if(el&&el.tagName==='DETAILS'){el.open=true}});
+  openTarget();
+})();
+</script>
+</body>
+</html>
