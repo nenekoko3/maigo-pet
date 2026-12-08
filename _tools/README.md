@@ -8,5 +8,8 @@
   → フォームの artifact（c195e8cb-f52a-4949-bca9-54f12c28a090）に radio_opts.json として publish
 - 2026/12/8 に作り直し。旧ラジオ一覧の選択肢（283件）と完全一致を確認済み。
 
+## ほかのページへボード
+- `python3 _tools/snavsync.py`：found-step1.html のボードを全ページにコピーし「いまここ」を付け直す
+
 ## 新聞（news.html）
 - news_opts.json は手で直す（今は情報誌5件）。フォームに同じ名前で publish。
