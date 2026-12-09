@@ -9,6 +9,8 @@ P=os.path.join(ROOT,'stations.html');XN=os.path.join(ROOT,'_tools','xnone.json')
 def load(): return open(P,encoding='utf-8').read()
 KT=os.path.join(ROOT,'_tools','kuro_tried.json')
 def kuro(): return set(tuple(x) for x in json.load(open(KT))) if os.path.exists(KT) else set()
+SK=os.path.join(ROOT,'_tools','skip.json')
+def skip(): return set(tuple(x) for x in json.load(open(SK))) if os.path.exists(SK) else set()
 def xnone(): return set(tuple(x) for x in json.load(open(XN))) if os.path.exists(XN) else set()
 def stations(s):
     for m in re.finditer(r'<details class="pref"><summary>(.*?)<span',s):
@@ -21,14 +23,14 @@ def stations(s):
             co=re.search(r'<span class="co">([^<]*)',st); ar=re.search(r'<span class="ar">📍 ([^<]*)',st)
             yield pref,nm,(co.group(1) if co else ''),(ar.group(1) if ar else ''),st
 def opts():
-    s=load();X=xnone();K=kuro();out=[]
+    s=load();X=xnone();K=kuro();S=skip();out=[]
     for pref,nm,co,ar,st in stations(s):
         if not ar: continue
         f=[]
         if '🏠 公式' not in st and '⚠️ 公式' not in st: f.append('🏠まだ')
         if '<span>✉️ ー</span>' in st: f.append('✉️まだ')
         if '<span>𝕏 ー</span>' in st and (pref,nm) not in X: f.append('𝕏まだ')
-        if not f: continue
+        if not f or (pref,nm) in S: continue
         if (pref,nm) in K and '✉️まだ' in f: f.append('🔍クロ調査済')
         out.append(['%s｜%s（%s） %s'%(pref,nm,ar,' '.join(f)),co or nm])
     json.dump(out,open(os.path.join(ROOT,'_tools','radio_opts.json'),'w',encoding='utf-8'),ensure_ascii=False)
