@@ -335,5 +335,31 @@ body{-webkit-text-stroke:.25px currentColor}/*title-nostroke*/.b,.back-btn,.boar
 <footer><p>🐾 迷子のペットが早く見つかりますように</p><p style="margin-top:0.3rem">掲載内容は各自治体の公式情報をご確認ください</p>
   <p style="text-align:center;margin:1rem 0 1.2rem;font-size:.85rem;color:#3d3d3d">🐾 ここまでに来てくれた人の数 <img src="https://hits.sh/nenekoko3.github.io/maigo-pet/shimane.html.svg?style=flat-square&label=%E8%A8%AA%E5%95%8F&color=008793&extraCount=0" alt="訪問カウンター" style="vertical-align:middle;margin-left:.3rem;height:20px"></p>
 </footer>
+<style>/*acc*/
+@media(max-width:700px){
+.tbl-wrap table,.tbl-wrap tbody,.tbl-wrap tr,.tbl-wrap td{display:block;width:100%}
+.tbl-wrap thead{display:none}
+.tbl-wrap tr{border-bottom:6px solid #eef3f8}
+.tbl-wrap td{padding:.5rem .9rem}
+.tbl-wrap td:first-child{padding-bottom:.15rem}
+.tbl-wrap td:nth-child(2){padding-top:.15rem}
+.tbl-wrap .shelter-name{font-size:1rem}
+}
+.acc-btn{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;border-radius:12px;background:#0b7a9b;color:#fff;font-weight:700;font-size:.88rem;padding:.6rem .9rem;margin:.1rem 0 .2rem;cursor:pointer;font-family:inherit}
+.acc-btn .n{font-size:.75rem;opacity:.9;font-weight:400}
+.acc-btn .ar{transition:transform .2s}
+.acc-open .acc-btn .ar{transform:rotate(180deg)}
+.acc-body{display:none;padding-top:.5rem}
+.acc-open .acc-body{display:block}
+@media(min-width:701px){.acc-btn{display:none}.acc-body{display:block;padding:0}}
+</style>
+<script>
+(function(){document.querySelectorAll('.tbl-wrap tbody tr').forEach(function(tr){var td=tr.children[2];if(!td)return;
+var n=td.querySelectorAll('a.lbtn').length;var body=document.createElement('div');body.className='acc-body';
+while(td.firstChild)body.appendChild(td.firstChild);
+var b=document.createElement('button');b.type='button';b.className='acc-btn';
+b.innerHTML='<span>🔍 情報を見る <span class="n">（'+n+'件）</span></span><span class="ar">▼</span>';
+b.onclick=function(){td.classList.toggle('acc-open')};td.appendChild(b);td.appendChild(body);});})();
+</script>
 </body>
 </html>
