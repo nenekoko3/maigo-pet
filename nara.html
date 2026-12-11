@@ -244,7 +244,21 @@ body{-webkit-text-stroke:.25px currentColor}/*title-nostroke*/.b,.back-btn,.boar
       </table>
     </div>
   </div>
-    <div class="board-section">
+    <div class="local-hero">
+    <div class="lh-top">
+      <img src="cat_icon.jpg" alt="ねねここ">
+      <div>
+        <strong>県や市町村が出している、迷子・保護・譲渡の案内もあります🐾</strong>
+        <span>保健所の情報とあわせて、こちらもチェックしてみてください。</span>
+      </div>
+    </div>
+    <div class="lh-items">
+      <div class="lh-item"><b>中和保健所動物愛護センター（奈良県）</b>迷い犬・ねこ、収容犬情報、返還と譲渡のご案内<br><a href="https://www.pref.nara.lg.jp/n070/1734.html" target="_blank" rel="noopener">🔍 見る</a></div>
+      <div class="lh-item"><b>中和保健所動物愛護センター 収容犬情報（奈良県）</b>センターで保護している飼い主不明の犬<br><a href="https://www.pref.nara.jp/8439.htm" target="_blank" rel="noopener">🔍 見る</a></div>
+      <div class="lh-item"><b>ペットが迷子になったときは（奈良市）</b>市の案内：連絡先と、保健所で保護している犬猫の情報<br><a href="https://www.city.nara.lg.jp/soshiki/97/8478.html" target="_blank" rel="noopener">🔍 見る</a></div>
+    </div>
+  </div>
+  <div class="board-section">
     <div class="board-head"><img src="cat_icon.jpg" alt="">迷子ペット掲示板・データベース</div>
     <div class="board-list">
       <div class="board-card"><div class="board-info"><div class="board-name">迷子ペットのデータベース（LOSTPET.JP）</div><div class="board-desc">全国の迷子ペット情報データベース</div></div><a class="board-link" href="https://lostpet.jp/" target="_blank" rel="noopener">🔍 見る</a></div>
@@ -346,6 +360,29 @@ while(td.firstChild)body.appendChild(td.firstChild);
 var b=document.createElement('button');b.type='button';b.className='acc-btn';
 b.innerHTML='<span>🔍 情報を見る <span class="n">（'+n+'件）</span></span><span class="ar">▼</span>';
 b.onclick=function(){td.classList.toggle('acc-open')};td.appendChild(b);td.appendChild(body);});})();
+</script>
+<style>/*tagjump*/
+.city-tag.tw{cursor:pointer;background:#ff8a00;color:#fff;border-color:#ff8a00}
+.city-tag.tw::after{content:" ›";font-weight:700}
+.tj-hit{outline:3px solid #ff8a00;outline-offset:2px;animation:tjf 1.6s ease 2}
+p.tj-hit{outline-offset:1px;border-radius:6px}
+@keyframes tjf{50%{outline-color:transparent}}
+</style>
+<script>
+(function(){document.querySelectorAll('.tbl-wrap tbody tr').forEach(function(tr){
+var td=tr.children[2];if(!td)return;
+tr.querySelectorAll('.city-tag.tw').forEach(function(tag){
+var name=tag.textContent.trim();
+tag.setAttribute('role','button');tag.title=name+'の情報を見る';
+tag.addEventListener('click',function(){
+td.classList.add('acc-open');
+var hits=[].filter.call(td.querySelectorAll('a.lbtn'),function(a){return a.textContent.indexOf(name)>=0});
+[].forEach.call(td.querySelectorAll('.tnote p'),function(p){var b=p.querySelector('b');if((b&&b.textContent.indexOf(name)>=0)||p.textContent.indexOf(name)===0)hits.push(p)});
+td.querySelectorAll('.tj-hit').forEach(function(e){e.classList.remove('tj-hit')});
+var first=hits[0]||td.querySelector('.acc-body')||td;
+hits.forEach(function(e){void e.offsetWidth;e.classList.add('tj-hit')});
+first.scrollIntoView({behavior:'smooth',block:'center'});
+});});});})();
 </script>
 </body>
 </html>
