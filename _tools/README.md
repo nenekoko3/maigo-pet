@@ -13,3 +13,14 @@
 
 ## 新聞（news.html）
 - news_opts.json は手で直す（今は情報誌5件）。フォームに同じ名前で publish。
+
+## 動物病院（spread-byoin.html）※2026/12/26 に追加
+- くわしい載せ方は引き継ぎ書（12月26日版）の9章。わからないときはYumeちゃんに聞く。
+- 病院を足す: `python3 _tools/add_byoin.py 追加.json spread-byoin.html 出力.html`
+  - 追加.json は [{"pref","city","name","hp","ig","x","chips","text"}]。chips は p/x/h/i/g（なしなら g）。
+  - 件数の数え直し・http の注意書きは自動。外すときは項目を消してから `[]` で実行すると数え直す。
+- 確認リスト（動物病院チェック artifact 13e5b588-cbce-48d3-a884-8c23f00588b8）にサイトの一覧を反映:
+  `python3 _tools/sync_site.py`（/home/claude/byoinchk/index.html を書きかえる。中身がなければ
+  read_artifact で取り出して置いてから実行）→ publish_files で index.html を出し直す。
+- 自治体のX・インスタ一覧: `python3 _tools/sync_jichi.py`（/home/claude/tools/jichi.json に出す）。
+- 見本は artifact d67890b6-6dd3-41ad-9082-082dab128f1d（新しい病院は黄色＋🆕、直した病院は青＋✏️）。
