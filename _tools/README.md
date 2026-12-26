@@ -24,3 +24,17 @@
   read_artifact で取り出して置いてから実行）→ publish_files で index.html を出し直す。
 - 自治体のX・インスタ一覧: `python3 _tools/sync_jichi.py`（/home/claude/tools/jichi.json に出す）。
 - 見本は artifact d67890b6-6dd3-41ad-9082-082dab128f1d（新しい病院は黄色＋🆕、直した病院は青＋✏️）。
+
+## 季節のXバナー・アイコン（_tools/season）※2026/12/26 に追加
+- 元のニャン: サイトの cat_icon.jpg（スクリプトは /home/claude/maigo-pet/cat_icon.jpg を読む）。
+- 使い方: 作業フォルダ（例 /home/claude/newyear）に _tools/season/*.py をコピーし、その中で実行。
+  1. `python3 cats.py` → cat_nenmatsu.png（帽子 紺×白）・cat_shogatsu.png（帽子 赤×金）
+  2. `python3 kimono.py` → kcat_aka/kon/pink/midori.png（いつもの向きのニャンに着物＋座布団。足は着物で隠して座る）
+  3. `mkdir -p out out2 out5 out6 out7` してから
+     - `make.py` 年末・正月の基本6種（out/）　- `make2.py` 着物ニャンの場面4種（out2/）
+     - `make5.py` 新年あいさつ（Yumeちゃんの文）（out5/）　- `make6.py` 年末あいさつ5種（out6/）
+     - `icons.py` おそろいアイコン 800×800（out7/）
+- バナー 1500×500、ポスト用 1200×675、アイコン 800×800。HTML を Playwright で撮る。フォントはローカル Noto CJK。
+- 最後の行は「🐾 ねねここ」（make.py の site()）。
+- クリスマス版（12/12）の道具は _tools/season/xmas/。
+- 決まりごと・Yumeちゃんの好みは引き継ぎ書の7章・8章。
