@@ -44,3 +44,9 @@
 - ネタ帳：ポスト帳 artifact 89d5f562-1800-4d1b-8f25-ad03acd6849f の db `data/users/<id>/tsushin_neta`（`{items:[{t,p,u,c}]}`）。`<id>` は db_whoami で取る。
 - 足すときは `{t:文, p:"クロちゃんコメント・〇〇県", u:false, c:"area"}` を items の最後に。ダブりは足さない。読んでから ifVersion 付きで set。
 - カテゴリー c：season（季節・天気）/ area（地域の案内）/ tips（探し方のコツ）/ prev（迷子対策）/ site（サイトの紹介）/ other（その他）。
+
+## 県の病院リスト（_tools/plist）※2026/12/31 に追加
+- build.py：`python3 build.py 県名:key:ファイル.txt`（1行 `市|病院名|HP`）。作業フォルダに _index.doc.json と /home/claude/byoinchk/index.html が要る。
+- mk.py：「うちの子のかかりつけ」のページから作る `build(main, subs, pref, out, skip)`。
+- vetlinks.txt：47都道府県の獣医師会の動物病院一覧URL。
+- くわしくは引き継ぎ書（12/31合体版）の追補12・13章。
