@@ -361,5 +361,11 @@ body{-webkit-text-stroke:.25px currentColor}/*title-nostroke*/.b,.back-btn,.map-
 
   <p style="text-align:center;margin:1rem 0 1.2rem;font-size:.85rem;color:#3d3d3d">🐾 ここまでに来てくれた人の数 <img src="https://hits.sh/nenekoko3.github.io/maigo-pet/akita_x.html.svg?style=flat-square&label=%E8%A8%AA%E5%95%8F&color=008793&extraCount=0" alt="訪問カウンター" style="vertical-align:middle;margin-left:.3rem;height:20px"></p>
 </footer>
+<script>/* 迷い犬の検索から「絶対に帰れない迷い犬」(WEB謎)の引用ポストを除く */
+(function(){var EX=' -#絶対に帰れない迷い犬 -絶対に帰れない -@gaasuuquestion -url:gasu-games';
+function fix(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="x.com/search"]');if(!a)return;
+try{var u=new URL(a.href),q=u.searchParams.get('q')||'';if(q.indexOf('犬')<0||q.indexOf('gasu-games')>=0)return;
+u.searchParams.set('q',q+EX);a.href=u.toString()}catch(_){}}
+document.addEventListener('click',fix,true);document.addEventListener('auxclick',fix,true);document.addEventListener('contextmenu',fix,true)})();</script>
 </body>
 </html>

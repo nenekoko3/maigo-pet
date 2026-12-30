@@ -442,5 +442,11 @@ body{-webkit-text-stroke:.25px currentColor}/*title-nostroke*/.b,.back-btn,.map-
   <p>🐾 迷子のペットが早く見つかりますように</p>
   <p style="margin-top:0.3rem">掲載内容は各自治体・各団体の公式情報をご確認ください</p>
 </footer>
+<script>/* 迷い犬の検索から「絶対に帰れない迷い犬」(WEB謎)の引用ポストを除く */
+(function(){var EX=' -#絶対に帰れない迷い犬 -絶対に帰れない -@gaasuuquestion -url:gasu-games';
+function fix(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="x.com/search"]');if(!a)return;
+try{var u=new URL(a.href),q=u.searchParams.get('q')||'';if(q.indexOf('犬')<0||q.indexOf('gasu-games')>=0)return;
+u.searchParams.set('q',q+EX);a.href=u.toString()}catch(_){}}
+document.addEventListener('click',fix,true);document.addEventListener('auxclick',fix,true);document.addEventListener('contextmenu',fix,true)})();</script>
 </body>
 </html>
