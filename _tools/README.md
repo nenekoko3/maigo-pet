@@ -50,3 +50,7 @@
 - mk.py：「うちの子のかかりつけ」のページから作る `build(main, subs, pref, out, skip)`。
 - vetlinks.txt：47都道府県の獣医師会の動物病院一覧URL。
 - くわしくは引き継ぎ書（12/31合体版）の追補12・13章。
+
+## 🗺️ 市町村の避難所のページ（bousai-<県>.html）
+`python3 _tools/bousai/add_hinan_other.py 県名 ローマ字 市名 避難所URL 同行避難URL メモ`
+（URLがなければ `-`）。ボードがなければ🏫ボードのすぐ下に作り、行を足して件数バッジを直し、_tools/bousai/hinan_other.tsv にも記録する。同じ市がもうあれば何もしない。
